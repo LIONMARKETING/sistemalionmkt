@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+<meta name="robots" content="noindex">
+<title>Aprovações · Li-On</title>
+<style>html,body{margin:0;background:#f5f5f7;font-family:system-ui,sans-serif}#ld{position:fixed;inset:0;display:grid;place-items:center;color:#8e35bd;font-weight:800;letter-spacing:.04em}#ld i{display:block;width:120px;height:3px;margin:14px auto 0;border-radius:3px;background:#e7e3ee;overflow:hidden;position:relative}#ld i:after{content:'';position:absolute;inset:0;width:40%;background:linear-gradient(90deg,#8e35bd,#d946ef);animation:c 1.1s ease-in-out infinite}@keyframes c{from{transform:translateX(-100%)}to{transform:translateX(250%)}}</style>
+</head><body><div id="ld"><div>LI-ON<i></i></div></div>
+<script>
+/* Painel de aprovações rápido (página no Supabase, ações no Apps Script). Se falhar, volta para /aprovacoes?velho=1 */
+(function () {
+  var SB = 'https://vrysfckjdwxfdtlowpls.supabase.co';
+  var KEY = 'sb_publishable_7RGYUUSh3YQlDm-8EerlSw_WqGKxzEn';
+  var EXEC = 'https://script.google.com/macros/s/AKfycbyimzOHZXMS_SElbyAV_WH59SPS8Q82591F1XbcXxI8u7HP8RHA7__1qEvKpoL-0XWM/exec';
+  var q = new URLSearchParams(location.search);
+  var K = q.get('admin') || q.get('k') || '';
+  try { if (K) localStorage.setItem('lionChave', K); else K = localStorage.getItem('lionChave') || ''; } catch (e) {}
+  function velho() { location.replace('/aprovacoes?velho=1'); }
+  if (!K) { velho(); return; }
+  try { history.replaceState(null, '', '/aprovacoes'); } catch (e) {}
+  var tm = setTimeout(velho, 9000);
+  function ler(ch) {
+    return fetch(SB + '/rest/v1/rpc/ler_resposta', { method: 'POST', headers: { apikey: KEY, 'Content-Type': 'application/json' }, body: JSON.stringify({ p_chave: ch }) })
+      .then(function (r) { if (!r.ok) throw new Error('sb ' + r.status); return r.json(); });
+  }
+  window.__LION = { EXEC: EXEC, P: { admin: K } };
+  var SHIM = '(' + function () {
+    var L = window.__LION;
+    function chamar(fn, args, ok, fail) {
+      fetch(L.EXEC, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify({ rpc: fn, args: args }) })
+        .then(function (r) { return r.json(); })
+        .then(function (j) { if (j && j.ok) { if (ok) ok(j.r); } else if (fail) fail(new Error((j && j.erro) || 'Erro')); })
+        .catch(function (e) { if (fail) fail(e); });
+    }
+    function runner(ok, fail) {
+      return new Proxy({}, { get: function (t, k) {
+        if (k === 'withSuccessHandler') return function (f) { return runner(f, fail); };
+        if (k === 'withFailureHandler') return function (f) { return runner(ok, f); };
+        if (k === 'withUserObject') return function () { return runner(ok, fail); };
+        return function () { chamar(k, [].slice.call(arguments), ok, fail); };
+      } });
+    }
+    window.google = { script: {
+      run: runner(null, null),
+      url: { getLocation: function (cb) { setTimeout(function () { cb({ parameter: L.P, parameters: {}, hash: location.hash.slice(1) }); }, 0); } },
+      host: { close: function () { }, setHeight: function () { }, setWidth: function () { } }
+    } };
+  } + ')();';
+  var META = '<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">';
+  ler('tpl:admin').then(function (a) {
+    var tpl = a && a.dados;
+    if (!tpl || !tpl.html) { velho(); return; }
+    clearTimeout(tm);
+    var ins = META + '<script>' + SHIM + '<\/script>';
+    var h = tpl.html.replace(/<head[^>]*>/i, function (m) { return m + ins; });
+    if (h === tpl.html) h = ins + h;
+    document.open(); document.write(h); document.close();
+  }).catch(velho);
+})();
+</script>
+</body></html>

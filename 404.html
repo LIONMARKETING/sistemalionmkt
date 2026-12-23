@@ -60,6 +60,8 @@
   });
   if (q.get('k')) { salvarChave(q.get('k')); q.delete('k'); }
   var src = APP + location.search, erro = '';
+  if (rota === 'aprovacoes' && !q.toString() && !window.__LION_REDIR && lerChave()) { window.__LION_REDIR = 1; location.replace('/a.html'); }
+  q.delete('velho');
   if (ROTAS[rota]) {
     var resto = q.toString();
     try { history.replaceState(null, '', '/' + rota + (resto ? '?' + resto : '')); } catch (e) {}

@@ -57,7 +57,8 @@
     if (!tpl || !tpl.html) { velho(); return; }
     clearTimeout(tm);
     window.__LION.SNAP = (a[1] && a[1].dados) || null;
-    var h = tpl.html.replace(/<head[^>]*>/i, function (m) { return m + '<script>' + SHIM + '<\/script>'; });
+    var META = '<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">';
+    var h = tpl.html.replace(/<head[^>]*>/i, function (m) { return m + META + '<script>' + SHIM + '<\/script>'; });
     if (h === tpl.html) h = '<script>' + SHIM + '<\/script>' + h;
     document.open(); document.write(h); document.close();
   }).catch(velho);
