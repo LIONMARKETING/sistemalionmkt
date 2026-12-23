@@ -1,0 +1,41 @@
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap');
+/* Tema premium LI-ON — carregado por todos os módulos. Edite aqui para mudar o visual do sistema inteiro. */
+:root{--accent:#7c3aed;--accent-2:#c026d3;--lime:#a3e635;--ink:#15111f;--muted:#6b6580;--line:#ebe6f4;--bg:#f5f3fa;--bg-2:#efecf6;--card:#fff;--card-2:#f8f6fc;--accent-soft:rgba(124,58,237,.08);--glow:rgba(124,58,237,.18);--lp-sh:0 1px 2px rgba(20,6,40,.04),0 18px 40px -22px rgba(48,12,104,.28);--lp-grad:linear-gradient(135deg,#7c3aed,#c026d3)}
+html body:not(#_lp):not(#_lp2) {background:radial-gradient(1000px 520px at 105% -15%,rgba(192,38,211,.12),transparent 60%),radial-gradient(900px 520px at 25% -25%,rgba(124,58,237,.12),transparent 60%),var(--bg)!important;background-attachment:fixed!important;-webkit-font-smoothing:antialiased}
+html body:not(#_lp):not(#_lp2) h1,html body:not(#_lp):not(#_lp2) h2,html body:not(#_lp):not(#_lp2) h3,html body:not(#_lp):not(#_lp2) .grupo-h b,html body:not(#_lp):not(#_lp2) .ls-nome b{font-family:'Plus Jakarta Sans',Inter,system-ui,sans-serif!important;letter-spacing:-.022em}
+html body:not(#_lp):not(#_lp2) .barra h1{font-size:32px!important;font-weight:800!important}
+html body:not(#_lp):not(#_lp2) .barra h1 small{letter-spacing:.16em!important;background:var(--lp-grad);-webkit-background-clip:text;background-clip:text;color:transparent!important}
+/* menu lateral */
+html body:not(#_lp):not(#_lp2) .lion-side{background:radial-gradient(280px 220px at 0% 0%,rgba(192,38,211,.38),transparent 70%),radial-gradient(260px 260px at 100% 100%,rgba(124,58,237,.30),transparent 70%),linear-gradient(180deg,#1f1036,#130a22 55%,#0c0616)!important;border:1px solid rgba(255,255,255,.07)!important;box-shadow:0 30px 70px -24px rgba(20,6,40,.6)!important}
+html body:not(#_lp):not(#_lp2) .lion-side .ls-links a{border-radius:14px!important;transition:background .2s,transform .15s}
+html body:not(#_lp):not(#_lp2) .lion-side .ls-links a:not(.on):hover{background:rgba(255,255,255,.07)!important;transform:translateX(2px)}
+html body:not(#_lp):not(#_lp2) .lion-side .ls-links a.on{background:var(--lp-grad)!important;box-shadow:0 12px 28px -10px rgba(192,38,211,.75)!important}
+html body:not(#_lp):not(#_lp2) .lion-side .ls-links a.on,html body:not(#_lp):not(#_lp2) .lion-side .ls-links a.on *{color:#fff!important}
+html body:not(#_lp):not(#_lp2) .lion-side .ls-links a.on i{background:rgba(255,255,255,.18)!important;color:#fff!important}
+html body:not(#_lp):not(#_lp2) .lion-side .ls-pe{background:rgba(255,255,255,.06)!important;border:1px solid rgba(255,255,255,.08)!important}
+/* cartões */
+html body:not(#_lp):not(#_lp2) .cal,html body:not(#_lp):not(#_lp2) section.grupo,html body:not(#_lp):not(#_lp2) .post,html body:not(#_lp):not(#_lp2) .btn-sync{border:1px solid var(--line)!important;box-shadow:var(--lp-sh)!important}
+html body:not(#_lp):not(#_lp2) .kpi{box-shadow:var(--lp-sh)!important;border-radius:18px!important;transition:transform .2s}
+html body:not(#_lp):not(#_lp2) .kpi:hover{transform:translateY(-1px)}
+html body:not(#_lp):not(#_lp2) .cal,html body:not(#_lp):not(#_lp2) section.grupo{border-radius:22px!important}
+html body:not(#_lp):not(#_lp2) .post{border-radius:18px!important;overflow:hidden}
+html body:not(#_lp):not(#_lp2) .btn-sync{border-radius:16px!important;background:#fff!important}
+/* botões principais */
+html body:not(#_lp):not(#_lp2) .btn-cal.on,html body:not(#_lp):not(#_lp2) .b.pri,html body:not(#_lp):not(#_lp2) .b.ok{background:var(--lp-grad)!important;border-color:transparent!important;color:#fff!important;box-shadow:0 12px 26px -12px rgba(192,38,211,.8)!important}
+html body:not(#_lp):not(#_lp2) .btn-cal{border-radius:14px!important;font-weight:700!important}
+html body:not(#_lp):not(#_lp2) .b{border-radius:12px!important}
+html body:not(#_lp):not(#_lp2) .b.leve{border-color:var(--line)!important;color:#5b21b6!important}
+html body:not(#_lp):not(#_lp2) .b.leve:hover{background:#f5f0ff!important}
+html body:not(#_lp):not(#_lp2) .post .data-ed,html body:not(#_lp):not(#_lp2) .post a,html body:not(#_lp):not(#_lp2) .post summary,html body:not(#_lp):not(#_lp2) .post em,html body:not(#_lp):not(#_lp2) .post .b:not(.ok):not(.pri){color:#6d28d9!important}
+/* campos */
+html body:not(#_lp):not(#_lp2) .filtros input,html body:not(#_lp):not(#_lp2) .filtros select,html body:not(#_lp):not(#_lp2) .busca,html body:not(#_lp):not(#_lp2) input[type=text],html body:not(#_lp):not(#_lp2) input[type=search],html body:not(#_lp):not(#_lp2) textarea,html body:not(#_lp):not(#_lp2) select{border-radius:14px!important;border-color:var(--line)!important}
+html body:not(#_lp):not(#_lp2) .busca input{border:0!important;box-shadow:none!important}
+html body:not(#_lp):not(#_lp2) .busca:focus-within,html body:not(#_lp):not(#_lp2) input:focus,html body:not(#_lp):not(#_lp2) select:focus,html body:not(#_lp):not(#_lp2) textarea:focus{outline:0!important;border-color:#a78bfa!important;box-shadow:0 0 0 4px rgba(124,58,237,.12)!important}
+html body:not(#_lp):not(#_lp2) .busca input:focus{box-shadow:none!important}
+/* abas */
+html body:not(#_lp):not(#_lp2) .abas{border-bottom-color:var(--line)!important}
+html body:not(#_lp):not(#_lp2) .abas .aba.ativa{color:var(--ink)!important;border-bottom-color:#7c3aed!important;box-shadow:inset 0 -3px 0 #7c3aed!important}
+/* calendário */
+html body:not(#_lp):not(#_lp2) .cal-dia{border-radius:12px!important;border-color:var(--line)!important}
+html body:not(#_lp):not(#_lp2) .cal-dia.sel{border-color:#7c3aed!important;box-shadow:0 0 0 3px rgba(124,58,237,.15)!important}
+html body:not(#_lp):not(#_lp2) .cal-dia.hoje .cal-n{background:var(--lp-grad)!important;color:#fff!important}
