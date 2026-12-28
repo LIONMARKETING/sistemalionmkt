@@ -180,6 +180,7 @@ html.tv #tvShow{display:block;position:fixed;inset:0;font-family:Montserrat,sans
 .tv-loja .fg{position:absolute;inset:7vh 6vw 12vh;display:grid;place-items:center}
 .tv-loja .fg img,.tv-loja .fg video{width:100%;height:100%;object-fit:contain;filter:drop-shadow(0 3vh 5vh rgba(0,0,0,.55));opacity:0;transform:scale(.94)}
 .tv-loja .fg{inset:10vh 6vw 13vh!important}
+.tv-loja .bgc{position:absolute;left:-5%;top:-5%;width:110%;height:110%;filter:blur(36px) brightness(.5)}
 .tv-loja.on .fg img,.tv-loja.on .fg video{animation:tvMid 1s cubic-bezier(.2,.8,.2,1) .2s forwards,tvKen2 12s ease-out 1.2s forwards}
 @keyframes tvMid{to{opacity:1;transform:none}}
 @keyframes tvKen2{from{transform:scale(1)}to{transform:scale(1.04)}}
@@ -462,7 +463,7 @@ html.tv .p-abrir{display:none}
     prontas.forEach(function (m) {
       var c = MCACHE[m.id];
       var el = c.tipo === 'video' ? '<video src="' + c.url + '" muted playsinline loop></video>' : '<img src="' + c.url + '" alt="">';
-      h += '<section class="tvs tv-loja" data-dur="' + (c.tipo === 'video' ? 20000 : 9000) + '">' + (c.tipo === 'video' ? '' : '<div class="bg" style="background-image:url(' + c.url + ')"></div>') +
+      h += '<section class="tvs tv-loja" data-dur="' + (c.tipo === 'video' ? 20000 : 9000) + '">' + (c.tipo === 'video' ? '<canvas class="bgc" width="160" height="90"></canvas>' : '<div class="bg" style="background-image:url(' + c.url + ')"></div>') +
         '<span class="tag">Na IrrigaFort</span><div class="fg">' + el + '</div><div class="faixa"><img src="logo-branca-web.png" alt=""><span>Forte no campo, forte com você.</span></div></section>';
     });
     perfis.forEach(function (p, i) {
@@ -493,6 +494,8 @@ html.tv .p-abrir{display:none}
       var pr = s.querySelector('.tv-prog'); if (pr) pr.style.animationDuration = dur + 'ms';
       [].forEach.call(s.querySelectorAll('[data-n]'), function (b) { setTimeout(function () { conta(b, +b.getAttribute('data-n')); }, 1000); });
       [].forEach.call(s.querySelectorAll('video'), function (v) { try { v.currentTime = 0; v.play(); } catch (e) {} });
+      var cv = s.querySelector('.bgc'), vd = s.querySelector('.tv-loja video');
+      if (cv && vd) { var pinta = function () { try { if (!vd.videoWidth) return; var cx = cv.getContext('2d'), k = Math.max(160 / vd.videoWidth, 90 / vd.videoHeight), w = vd.videoWidth * k, hh = vd.videoHeight * k; cx.drawImage(vd, (160 - w) / 2, (90 - hh) / 2, w, hh); } catch (e) {} }; setTimeout(pinta, 600); setTimeout(pinta, 1500); var it = setInterval(pinta, 2000); setTimeout(function () { clearInterval(it); }, dur); }
     }, 520);
     clearTimeout(TVT); TVT = setTimeout(function () {
       if (TVI === sl.length - 1 && TVD) { montarTV(TVD); }
