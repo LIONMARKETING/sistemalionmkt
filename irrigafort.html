@@ -100,6 +100,7 @@ h2{margin:0 0 4px;font-size:24px;font-weight:700;letter-spacing:-.02em}
 .cats{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
 .cat{border:1px solid var(--linha);background:#fff;color:var(--txt2);border-radius:99px;padding:9px 14px;font:600 13px Montserrat,sans-serif;cursor:pointer}
 .cat.on{background:var(--azul);border-color:var(--azul);color:#fff}
+.cat-dica{flex-basis:100%;color:var(--verde-txt);font-size:12.5px;font-weight:600}
 .b-tabs{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}
 .b-lista{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:10px}
 .b-arq{display:flex;align-items:center;gap:10px;padding:12px;border-radius:16px;background:var(--claro);text-decoration:none}
@@ -174,6 +175,20 @@ html.tv #tvShow{display:block;position:fixed;inset:0;font-family:Montserrat,sans
 .tvs.on .tv-dir .m{animation:tvUp .9s cubic-bezier(.2,.8,.2,1) forwards}
 .tvs.on .tv-dir .m:nth-child(1){animation-delay:.6s}.tvs.on .tv-dir .m:nth-child(2){animation-delay:1s}.tvs.on .tv-dir .m:nth-child(3){animation-delay:1.3s}
 .tv-dir .m .sel{position:absolute;left:2vh;top:2vh;background:#00B836;color:#fff;font-size:1.8vh;font-weight:700;letter-spacing:.12em;text-transform:uppercase;padding:.8vh 1.4vh;border-radius:99px}
+.tv-loja{overflow:hidden;background:#090C46}
+.tv-loja .bg{position:absolute;inset:-5%;background-size:cover;background-position:center;filter:blur(40px) brightness(.45);transform:scale(1.1)}
+.tv-loja .fg{position:absolute;inset:7vh 6vw 12vh;display:grid;place-items:center}
+.tv-loja .fg img,.tv-loja .fg video{max-width:100%;max-height:100%;border-radius:3vh;box-shadow:0 4vh 9vh -3vh rgba(0,0,0,.7);opacity:0;transform:scale(.94)}
+.tv-loja.on .fg img,.tv-loja.on .fg video{animation:tvMid 1s cubic-bezier(.2,.8,.2,1) .2s forwards,tvKen2 12s ease-out 1.2s forwards}
+@keyframes tvMid{to{opacity:1;transform:none}}
+@keyframes tvKen2{from{transform:scale(1)}to{transform:scale(1.04)}}
+.tv-loja .faixa{position:absolute;left:0;right:0;bottom:0;height:12vh;display:flex;align-items:center;justify-content:space-between;padding:0 5vw;background:linear-gradient(0deg,rgba(9,12,70,.95),rgba(9,12,70,0));opacity:0;transform:translateY(3vh)}
+.tv-loja.on .faixa{animation:tvUp .8s ease .8s forwards}
+.tv-loja .faixa img{height:5.5vh}
+.tv-loja .faixa span{display:flex;align-items:center;gap:1.2vw;font-size:2.8vh;font-weight:600;color:#fff}
+.tv-loja .faixa span:before{content:'';width:4vw;height:.7vh;border-radius:1vh;background:#00B836}
+.tv-loja .tag{position:absolute;left:6vw;top:3.5vh;background:#00B836;color:#fff;font-size:2vh;font-weight:700;letter-spacing:.14em;text-transform:uppercase;padding:1vh 1.8vh;border-radius:99px;opacity:0}
+.tv-loja.on .tag{animation:tvUp .7s ease .5s forwards}
 /* barra de progresso */
 .tv-prog{position:absolute;left:0;bottom:0;height:.7vh;background:#00B836;width:0;z-index:5}
 .tvs.on .tv-prog{animation:tvProg linear forwards}
@@ -229,8 +244,8 @@ html.tv .p-abrir{display:none}
 <main class="wrap">
   <section class="card" id="envio">
     <p class="rotulo">Enviar arquivos</p>
-    <h2>Mande fotos, vídeos e documentos</h2>
-    <p class="sub">Tudo cai direto na pasta da IrrigaFort na agência. Até 30 MB por arquivo.</p>
+    <h2>Mande fotos e vídeos para a TV</h2>
+    <p class="sub">Escolha <b>📺 Fotos e vídeos</b> e o arquivo entra na apresentação da TV da loja. Até 30 MB por arquivo.</p>
     <label class="drop" id="drop">
       <input type="file" id="arq" multiple hidden>
       <div class="ico"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 16V4"/><path d="m6 10 6-6 6 6"/><path d="M4 20h16"/></svg></div>
@@ -314,10 +329,10 @@ html.tv .p-abrir{display:none}
     }).join('') : '<li class="vazio">Nenhum envio ainda.</li>';
   }
 
-  var CATS = ['Propriedades de produtores', 'Fotos e vídeos', 'Logos e materiais', 'Documentos', 'Outros'];
+  var CATS = ['Fotos e vídeos', 'Propriedades de produtores', 'Logos e materiais', 'Documentos', 'Outros'];
   var CAT = CATS[0];
   function desenharCats() {
-    $('cats').innerHTML = CATS.map(function (c) { return '<button type="button" class="cat' + (c === CAT ? ' on' : '') + '" data-c="' + esc(c) + '">' + esc(c) + '</button>'; }).join('');
+    $('cats').innerHTML = CATS.map(function (c) { return '<button type="button" class="cat' + (c === CAT ? ' on' : '') + '" data-c="' + esc(c) + '">' + (c === 'Fotos e vídeos' ? '📺 ' : '') + esc(c) + '</button>'; }).join('') + '<small class="cat-dica">' + (CAT === 'Fotos e vídeos' ? 'Fotos e vídeos aparecem na TV da loja em poucos minutos.' : 'Esta categoria não aparece na TV.') + '</small>';
   }
   $('cats').onclick = function (e) { var b = e.target.closest('.cat'); if (b) { CAT = b.dataset.c; desenharCats(); } };
   desenharCats();
@@ -416,7 +431,18 @@ html.tv .p-abrir{display:none}
 
 
   /* ---------- TV: apresentação animada em loop ---------- */
-  var TVD = null, TVI = 0, TVT = null;
+  var TVD = null, TVM = [], TVI = 0, TVT = null, MCACHE = {};
+  function baixarMidias(lista) {
+    var p = Promise.resolve();
+    (lista || []).forEach(function (m) {
+      if (MCACHE[m.id]) return;
+      p = p.then(function () { return rpc('apiPortalTvMidia', [T, m.id]).then(function (f) {
+        var bin = atob(f.dados), u8 = new Uint8Array(bin.length); for (var i = 0; i < bin.length; i++) u8[i] = bin.charCodeAt(i);
+        MCACHE[m.id] = { url: URL.createObjectURL(new Blob([u8], { type: f.tipo })), tipo: m.tipo };
+      }, function () {}); });
+    });
+    return p;
+  }
   function qr(el, url) { try { new QRCode(el, { text: url, width: 220, height: 220, colorDark: '#151A80', colorLight: '#ffffff', correctLevel: QRCode.CorrectLevel.M }); } catch (e) {} }
   function midia(u, classe, selo) {
     if (!u) return '<div class="m ' + classe + '"></div>';
@@ -431,6 +457,13 @@ html.tv .p-abrir{display:none}
   function montarTV(perfis) {
     var box = $('tvSlides'), h = '';
     h += '<section class="tvs tv-abre" data-dur="7000"><div class="simb"></div><div><img src="logo-branca-web.png" alt="IrrigaFort"><div class="ln"></div><div class="sl">Forte no campo, <b>forte com você.</b></div><div class="cid"><span>Marialva</span><span>Reserva</span><span>Faxinal</span><span>Campo Grande</span></div></div></section>';
+    var prontas = TVM.filter(function (m) { return MCACHE[m.id]; });
+    prontas.forEach(function (m) {
+      var c = MCACHE[m.id];
+      var el = c.tipo === 'video' ? '<video src="' + c.url + '" muted playsinline loop></video>' : '<img src="' + c.url + '" alt="">';
+      h += '<section class="tvs tv-loja" data-dur="' + (c.tipo === 'video' ? 20000 : 9000) + '">' + (c.tipo === 'video' ? '' : '<div class="bg" style="background-image:url(' + c.url + ')"></div>') +
+        '<span class="tag">Na IrrigaFort</span><div class="fg">' + el + '</div><div class="faixa"><img src="logo-branca-web.png" alt=""><span>Forte no campo, forte com você.</span></div></section>';
+    });
     perfis.forEach(function (p, i) {
       var u = p.ultimos || [];
       var cap = u.filter(function (x) { return !x.video; })[0] || u[0];
@@ -468,9 +501,9 @@ html.tv .p-abrir{display:none}
   function iniciarTV() {
     function pegar(primeira) {
       if (DEMO) { var im = function (c) { return { img: 'data:image/svg+xml,' + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 50"><rect width="40" height="50" fill="' + c + '"/></svg>') }; }; TVD = [{ usuario: 'irrigafort', nome: 'Irrigafort | Produtos e Consultoria Agrícola', seguidores: 10932, publicacoes: 1227, ultimos: [im('#00B836'), im('#3A40B0'), im('#232999')] }, { usuario: 'fortmudas_', nome: 'Fortmudas', seguidores: 6814, publicacoes: 385, ultimos: [im('#00852A'), im('#3A40B0'), im('#232999')] }]; if (primeira) { montarTV(TVD); mostrarTV(0); } return; }
-      rpc('apiPortalDados', [T]).then(function (d) { TVD = d.perfis || []; if (primeira) { montarTV(TVD); mostrarTV(0); } }, function () { if (primeira) setTimeout(function () { pegar(true); }, 15000); });
+      rpc('apiPortalDados', [T]).then(function (d) { TVD = d.perfis || []; TVM = d.midias || []; var b = baixarMidias(TVM); if (primeira) { montarTV(TVD); mostrarTV(0); b.then(function () {}); } }, function () { if (primeira) setTimeout(function () { pegar(true); }, 15000); });
     }
-    pegar(true); setInterval(function () { pegar(false); }, 30 * 60 * 1000);
+    pegar(true); setInterval(function () { pegar(false); }, 5 * 60 * 1000);
   }
 
   /* ---------- dados ---------- */
