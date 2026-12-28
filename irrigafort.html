@@ -180,6 +180,8 @@ html.tv #tvShow{display:block;position:fixed;inset:0;font-family:Montserrat,sans
 .tv-loja .fg{position:absolute;inset:7vh 6vw 12vh;display:grid;place-items:center}
 .tv-loja .fg img,.tv-loja .fg video{width:100%;height:100%;object-fit:contain;filter:drop-shadow(0 3vh 5vh rgba(0,0,0,.55));opacity:0;transform:scale(.94)}
 .tv-loja .fg{inset:10vh 6vw 13vh!important}
+.tv-loja .fg{display:block!important;overflow:hidden}
+.tv-loja .fg img,.tv-loja .fg video{position:absolute;inset:0;width:100%!important;height:100%!important;max-width:none;max-height:none;object-fit:contain!important}
 .tv-loja .bgc{position:absolute;left:-5%;top:-5%;width:110%;height:110%;filter:blur(36px) brightness(.5)}
 .tv-loja.on .fg img,.tv-loja.on .fg video{animation:tvMid 1s cubic-bezier(.2,.8,.2,1) .2s forwards,tvKen2 12s ease-out 1.2s forwards}
 @keyframes tvMid{to{opacity:1;transform:none}}
