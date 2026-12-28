@@ -112,7 +112,90 @@ h2{margin:0 0 4px;font-size:24px;font-weight:700;letter-spacing:-.02em}
 .pin input{font:600 18px Montserrat,sans-serif;letter-spacing:.3em;width:170px;padding:12px 14px;border:1px solid var(--linha);border-radius:14px;color:var(--azul);outline:0;text-align:center}
 .pin input:focus{border-color:var(--verde);box-shadow:0 0 0 4px rgba(0,184,54,.12)}
 html.tv #biblio{display:none}
-/* modo TV */
+/* ===== TV: apresentação animada para a loja ===== */
+#tvShow{display:none}
+html.tv body{overflow:hidden;background:#090C46}
+html.tv .topo,html.tv main,html.tv #intro{display:none!important}
+html.tv #tvShow{display:block;position:fixed;inset:0;font-family:Montserrat,sans-serif;color:#fff;background:radial-gradient(1200px 800px at 70% 20%,#1E25A0,#090C46)}
+.tvs{position:absolute;inset:0;opacity:0;visibility:hidden;transition:opacity .9s ease,visibility .9s}
+.tvs.on{opacity:1;visibility:visible}
+.tv-wipe{position:absolute;inset:0;z-index:20;background:#00B836;transform:translateX(-101%);pointer-events:none}
+.tv-wipe.go{animation:tvWipe 1.1s cubic-bezier(.7,0,.3,1)}
+@keyframes tvWipe{0%{transform:translateX(-101%)}45%,55%{transform:translateX(0)}100%{transform:translateX(101%)}}
+/* abertura */
+.tv-abre{display:grid;place-items:center;text-align:center}
+.tv-abre .simb{position:absolute;width:62vh;height:62vh;border-radius:50%;border:4vh solid rgba(255,255,255,.05);left:50%;top:50%;transform:translate(-50%,-50%) scale(.6);opacity:0}
+.tv-abre.on .simb{animation:tvAnel 4s ease-out forwards}
+.tv-abre img{width:44vw;max-width:900px;opacity:0;transform:scale(.8);filter:blur(10px)}
+.tv-abre.on img{animation:tvLogo 1.2s cubic-bezier(.2,.8,.2,1) .3s forwards}
+.tv-abre .ln{width:0;height:.8vh;border-radius:1vh;background:#00B836;margin:4.5vh auto 3vh}
+.tv-abre.on .ln{animation:tvLn .8s ease 1.3s forwards}
+.tv-abre .sl{font-size:4.4vh;font-weight:600;opacity:0;transform:translateY(2vh)}
+.tv-abre .sl b{color:#00B836;font-weight:700}
+.tv-abre.on .sl{animation:tvUp .8s ease 1.8s forwards}
+.tv-abre .cid{margin-top:4vh;display:flex;gap:1.2vw;justify-content:center;opacity:0}
+.tv-abre.on .cid{animation:tvUp .8s ease 2.6s forwards}
+.tv-abre .cid span{border:1px solid rgba(255,255,255,.25);border-radius:99px;padding:1vh 1.6vw;font-size:2.2vh;font-weight:600;color:#D9DBF2}
+@keyframes tvAnel{to{opacity:1;transform:translate(-50%,-50%) scale(1.15)}}
+@keyframes tvLogo{to{opacity:1;transform:none;filter:none}}
+@keyframes tvLn{to{width:9vw}}
+@keyframes tvUp{to{opacity:1;transform:none}}
+/* perfil */
+.tv-perfil{display:grid;grid-template-columns:44% 56%}
+.tv-esq{padding:7vh 3vw 7vh 5vw;display:flex;flex-direction:column;justify-content:center;position:relative;z-index:2}
+.tv-esq .logo{height:6vh;width:auto;align-self:flex-start;margin-bottom:auto;opacity:.95}
+.tv-rot{color:#00B836;font-size:2.1vh;font-weight:700;letter-spacing:.16em;text-transform:uppercase;margin-bottom:2vh;opacity:0;transform:translateX(-3vw)}
+.tv-cab{display:flex;align-items:center;gap:1.6vw;opacity:0;transform:translateX(-3vw)}
+.tv-cab .ft{width:13vh;height:13vh;border-radius:50%;padding:.6vh;background:#00B836;flex:none}
+.tv-cab .ft img{width:100%;height:100%;border-radius:50%;object-fit:cover;border:.6vh solid #151A80;background:#fff}
+.tv-cab b{display:block;font-size:4.6vh;font-weight:700;letter-spacing:-.02em;line-height:1.1}
+.tv-cab small{display:block;font-size:3vh;color:#B9BCE8;font-weight:600;margin-top:.6vh}
+.tv-nums{display:flex;gap:1.2vw;margin:5vh 0 4vh;opacity:0;transform:translateY(3vh)}
+.tv-nums div{background:#232999;border-radius:2.4vh;padding:2.2vh 1.6vw;min-width:9vw}
+.tv-nums b{display:block;font-size:6vh;font-weight:700;line-height:1;letter-spacing:-.02em}
+.tv-nums small{display:block;margin-top:1vh;font-size:1.8vh;color:#B9BCE8;font-weight:700;letter-spacing:.12em;text-transform:uppercase}
+.tv-qr{display:flex;align-items:center;gap:1.6vw;background:#fff;color:#151A80;border-radius:3vh;padding:2vh 1.6vw 2vh 2vh;align-self:flex-start;opacity:0;transform:translateY(3vh)}
+.tv-qr .q{width:17vh;height:17vh;flex:none}
+.tv-qr .q canvas,.tv-qr .q img{width:100%!important;height:100%!important}
+.tv-qr b{display:block;font-size:3.2vh;font-weight:700;line-height:1.15}
+.tv-qr small{display:block;margin-top:.8vh;font-size:2vh;font-weight:600;color:#5A5F99}
+.tvs.on .tv-rot{animation:tvIn .8s ease .3s forwards}
+.tvs.on .tv-cab{animation:tvIn .9s cubic-bezier(.2,.8,.2,1) .5s forwards}
+.tvs.on .tv-nums{animation:tvUp .9s ease 1s forwards}
+.tvs.on .tv-qr{animation:tvUp .9s ease 1.5s forwards}
+@keyframes tvIn{to{opacity:1;transform:none}}
+.tv-dir{position:relative;overflow:hidden;padding:5vh 5vw 5vh 0;display:grid;grid-template-columns:1.35fr 1fr;grid-template-rows:1fr 1fr;gap:1.6vh}
+.tv-dir .m{position:relative;border-radius:3vh;overflow:hidden;background:#232999;opacity:0;transform:translateY(5vh) scale(.96);box-shadow:0 3vh 6vh -3vh rgba(0,0,0,.6)}
+.tv-dir .m.g{grid-row:1/3}
+.tv-dir .m img,.tv-dir .m video{width:100%;height:100%;object-fit:cover;display:block}
+.tvs.on .tv-dir .m.g img,.tvs.on .tv-dir .m.g video{animation:tvKen 14s ease-out forwards}
+@keyframes tvKen{from{transform:scale(1.02)}to{transform:scale(1.14)}}
+.tvs.on .tv-dir .m{animation:tvUp .9s cubic-bezier(.2,.8,.2,1) forwards}
+.tvs.on .tv-dir .m:nth-child(1){animation-delay:.6s}.tvs.on .tv-dir .m:nth-child(2){animation-delay:1s}.tvs.on .tv-dir .m:nth-child(3){animation-delay:1.3s}
+.tv-dir .m .sel{position:absolute;left:2vh;top:2vh;background:#00B836;color:#fff;font-size:1.8vh;font-weight:700;letter-spacing:.12em;text-transform:uppercase;padding:.8vh 1.4vh;border-radius:99px}
+/* barra de progresso */
+.tv-prog{position:absolute;left:0;bottom:0;height:.7vh;background:#00B836;width:0;z-index:5}
+.tvs.on .tv-prog{animation:tvProg linear forwards}
+@keyframes tvProg{to{width:100%}}
+/* fechamento: todos os perfis */
+.tv-todos{display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:5vh 5vw}
+.tv-todos h2{color:#fff;font-size:6vh;font-weight:700;letter-spacing:-.025em;margin:0 0 1vh;opacity:0;transform:translateY(3vh)}
+.tv-todos h2 span{color:#00B836}
+.tv-todos p{font-size:2.8vh;color:#D9DBF2;font-weight:500;margin:0 0 5vh;opacity:0;transform:translateY(3vh)}
+.tv-todos.on h2{animation:tvUp .8s ease .2s forwards}.tv-todos.on p{animation:tvUp .8s ease .5s forwards}
+.tv-grid{display:flex;justify-content:center;gap:2vw;width:100%}
+.tv-grid .c{flex:0 1 22%}
+.tv-grid .c{background:#fff;color:#151A80;border-radius:3vh;padding:3vh 1.5vw;opacity:0;transform:translateY(4vh)}
+.tvs.on .tv-grid .c{animation:tvUp .8s cubic-bezier(.2,.8,.2,1) forwards}
+.tvs.on .tv-grid .c:nth-child(1){animation-delay:.8s}.tvs.on .tv-grid .c:nth-child(2){animation-delay:1s}.tvs.on .tv-grid .c:nth-child(3){animation-delay:1.2s}.tvs.on .tv-grid .c:nth-child(4){animation-delay:1.4s}
+.tv-grid .ft{width:10vh;height:10vh;margin:0 auto 1.6vh;border-radius:50%;padding:.5vh;background:#00B836}
+.tv-grid .ft img{width:100%;height:100%;border-radius:50%;object-fit:cover;border:.5vh solid #fff;background:#fff}
+.tv-grid b{display:block;font-size:2.8vh;font-weight:700}
+.tv-grid small{display:block;font-size:2vh;color:#5A5F99;font-weight:600;margin:.4vh 0 2vh}
+.tv-grid .q{width:16vh;height:16vh;margin:0 auto}
+.tv-grid .q canvas,.tv-grid .q img{width:100%!important;height:100%!important}
+.tv-grid .n{margin-top:1.6vh;font-size:2.2vh;font-weight:700;color:#00852A}
+/* modo TV (antigo) */
 html.tv #envio,html.tv .topo p{display:none}
 html.tv body{font-size:18px}
 html.tv .topo-in,html.tv .wrap{max-width:none;padding-left:4vw;padding-right:4vw}
@@ -180,6 +263,9 @@ html.tv .p-abrir{display:none}
   <p class="rodape"><b>IrrigaFort</b> · Marialva · Reserva · Faxinal · Campo Grande<br>Portal feito pela LI-ON Group</p>
 </main>
 <div class="aviso" id="aviso"></div>
+<div id="tvShow"><div class="tv-wipe" id="tvWipe"></div><div id="tvSlides"></div></div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+
 
 <script>
 (function () {
@@ -327,6 +413,65 @@ html.tv .p-abrir{display:none}
   dz.addEventListener('drop', function (e) { adicionar(e.dataTransfer.files); });
   try { $('quem').value = localStorage.getItem('irrigaQuem') || ''; } catch (e) {}
 
+
+  /* ---------- TV: apresentação animada em loop ---------- */
+  var TVD = null, TVI = 0, TVT = null;
+  function qr(el, url) { try { new QRCode(el, { text: url, width: 220, height: 220, colorDark: '#151A80', colorLight: '#ffffff', correctLevel: QRCode.CorrectLevel.M }); } catch (e) {} }
+  function midia(u, classe, selo) {
+    if (!u) return '<div class="m ' + classe + '"></div>';
+    var md = u.video ? '<video src="' + esc(u.img) + '" muted autoplay loop playsinline></video>' : '<img src="' + esc(u.img) + '" alt="" referrerpolicy="no-referrer">';
+    return '<div class="m ' + classe + '">' + md + (selo ? '<span class="sel">' + selo + '</span>' : '') + '</div>';
+  }
+  function conta(el, fim) {
+    var t0 = null, dur = 1600;
+    function f(t) { if (!t0) t0 = t; var k = Math.min(1, (t - t0) / dur); el.textContent = num(Math.round(fim * (1 - Math.pow(1 - k, 3)))); if (k < 1) requestAnimationFrame(f); }
+    requestAnimationFrame(f);
+  }
+  function montarTV(perfis) {
+    var box = $('tvSlides'), h = '';
+    h += '<section class="tvs tv-abre" data-dur="7000"><div class="simb"></div><div><img src="logo-branca-web.png" alt="IrrigaFort"><div class="ln"></div><div class="sl">Forte no campo, <b>forte com você.</b></div><div class="cid"><span>Marialva</span><span>Reserva</span><span>Faxinal</span><span>Campo Grande</span></div></div></section>';
+    perfis.forEach(function (p, i) {
+      var u = p.ultimos || [];
+      var cap = u.filter(function (x) { return !x.video; })[0] || u[0];
+      var resto = u.filter(function (x) { return x !== cap; }).slice(0, 2);
+      h += '<section class="tvs tv-perfil" data-dur="15000" data-i="' + i + '"><div class="tv-esq"><img class="logo" src="logo-branca-web.png" alt="">' +
+        '<div class="tv-rot">Siga no Instagram</div>' +
+        '<div class="tv-cab"><span class="ft">' + (p.foto ? '<img src="' + esc(p.foto) + '" referrerpolicy="no-referrer" alt="">' : '') + '</span><div><b>' + esc(p.nome || p.usuario) + '</b><small>@' + esc(p.usuario) + '</small></div></div>' +
+        '<div class="tv-nums"><div><b data-n="' + (+p.seguidores || 0) + '">0</b><small>Seguidores</small></div><div><b data-n="' + (+p.publicacoes || 0) + '">0</b><small>Posts</small></div></div>' +
+        '<div class="tv-qr"><div class="q" data-qr="https://www.instagram.com/' + encodeURIComponent(p.usuario) + '/"></div><div><b>Aponte a câmera<br>do celular</b><small>e siga @' + esc(p.usuario) + '</small></div></div>' +
+        '<div style="height:auto;margin-bottom:auto"></div></div>' +
+        '<div class="tv-dir">' + midia(cap, 'g', 'Novidade') + midia(resto[0], '') + midia(resto[1], '') + '</div><div class="tv-prog"></div></section>';
+    });
+    h += '<section class="tvs tv-todos" data-dur="12000"><h2>Siga a <span>IrrigaFort</span> nas redes</h2><p>Novidades, ofertas e dicas para a sua produção</p><div class="tv-grid">' + perfis.map(function (p) {
+      return '<div class="c"><div class="ft">' + (p.foto ? '<img src="' + esc(p.foto) + '" referrerpolicy="no-referrer" alt="">' : '') + '</div><b>' + esc((p.nome || p.usuario).split('|')[0].trim()) + '</b><small>@' + esc(p.usuario) + '</small><div class="q" data-qr="https://www.instagram.com/' + encodeURIComponent(p.usuario) + '/"></div><div class="n">' + num(p.seguidores) + ' seguidores</div></div>';
+    }).join('') + '</div></section>';
+    box.innerHTML = h;
+    [].forEach.call(box.querySelectorAll('[data-qr]'), function (el) { qr(el, el.getAttribute('data-qr')); });
+  }
+  function mostrarTV(i) {
+    var sl = $('tvSlides').querySelectorAll('.tvs'); if (!sl.length) return;
+    TVI = i % sl.length; var s = sl[TVI], dur = +s.getAttribute('data-dur') || 10000;
+    var w = $('tvWipe'); w.classList.remove('go'); void w.offsetWidth; w.classList.add('go');
+    setTimeout(function () {
+      [].forEach.call(sl, function (x) { x.classList.remove('on'); });
+      void s.offsetWidth; s.classList.add('on');
+      var pr = s.querySelector('.tv-prog'); if (pr) pr.style.animationDuration = dur + 'ms';
+      [].forEach.call(s.querySelectorAll('[data-n]'), function (b) { setTimeout(function () { conta(b, +b.getAttribute('data-n')); }, 1000); });
+      [].forEach.call(s.querySelectorAll('video'), function (v) { try { v.currentTime = 0; v.play(); } catch (e) {} });
+    }, 520);
+    clearTimeout(TVT); TVT = setTimeout(function () {
+      if (TVI === sl.length - 1 && TVD) { montarTV(TVD); }
+      mostrarTV(TVI + 1);
+    }, dur);
+  }
+  function iniciarTV() {
+    function pegar(primeira) {
+      if (DEMO) { var im = function (c) { return { img: 'data:image/svg+xml,' + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 50"><rect width="40" height="50" fill="' + c + '"/></svg>') }; }; TVD = [{ usuario: 'irrigafort', nome: 'Irrigafort | Produtos e Consultoria Agrícola', seguidores: 10932, publicacoes: 1227, ultimos: [im('#00B836'), im('#3A40B0'), im('#232999')] }, { usuario: 'fortmudas_', nome: 'Fortmudas', seguidores: 6814, publicacoes: 385, ultimos: [im('#00852A'), im('#3A40B0'), im('#232999')] }]; if (primeira) { montarTV(TVD); mostrarTV(0); } return; }
+      rpc('apiPortalDados', [T]).then(function (d) { TVD = d.perfis || []; if (primeira) { montarTV(TVD); mostrarTV(0); } }, function () { if (primeira) setTimeout(function () { pegar(true); }, 15000); });
+    }
+    pegar(true); setInterval(function () { pegar(false); }, 30 * 60 * 1000);
+  }
+
   /* ---------- dados ---------- */
   function carregar() {
     if (DEMO) {
@@ -344,8 +489,8 @@ html.tv .p-abrir{display:none}
     rpc('apiPortalDados', [T]).then(function (d) { desenharPerfis(d.perfis); desenharEnvios(d.envios); },
       function () { $('perfis').innerHTML = '<div class="card p-vazio">Não foi possível carregar os perfis agora.</div>'; desenharEnvios([]); });
   }
+  if (TV) { INTRO.remove(); iniciarTV(); return; }
   desenharFila(); carregar(); if (PIN || DEMO) carregarBiblio(); else desenharBiblio();
-  if (TV) setInterval(carregar, 10 * 60 * 1000);
 })();
 </script>
 </body></html>
