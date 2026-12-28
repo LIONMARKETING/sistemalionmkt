@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#151A80">
+<title>Portal IrrigaFort</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--azul:#151A80;--azul2:#232999;--azul3:#3A40B0;--verde:#00B836;--verde-txt:#00852A;--claro:#F4F6FB;--txt2:#3D427F;--txt3:#5A5F99;--linha:#C9CCEB}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--claro);color:var(--azul);font-family:Montserrat,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+.topo{background:var(--azul);color:#fff;position:relative;overflow:hidden}
+.topo:after{content:'';position:absolute;right:-60px;top:-40px;width:320px;height:320px;border-radius:50%;border:34px solid rgba(255,255,255,.05)}
+.topo-in{max-width:1120px;margin:0 auto;padding:28px 24px 34px;position:relative;z-index:1}
+.topo-l{display:flex;align-items:center;justify-content:space-between;gap:16px}
+.topo-l img{height:44px;width:auto;display:block}
+.pilula{background:var(--verde);color:#fff;font-size:11px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;padding:7px 14px;border-radius:99px;white-space:nowrap}
+.topo h1{margin:30px 0 6px;font-size:clamp(26px,4vw,38px);font-weight:700;letter-spacing:-.025em;line-height:1.1}
+.topo h1 span{color:var(--verde)}
+.topo p{margin:0;color:#D9DBF2;font-size:15px;font-weight:500}
+.slogan{display:flex;align-items:center;gap:12px;margin-top:18px;color:#B9BCE8;font-size:13px;font-weight:600}
+.slogan:before{content:'';width:40px;height:4px;border-radius:4px;background:var(--verde)}
+.wrap{max-width:1120px;margin:0 auto;padding:28px 24px 60px}
+.rotulo{color:var(--verde-txt);font-size:11.5px;font-weight:700;letter-spacing:.13em;text-transform:uppercase;margin:0 0 6px}
+h2{margin:0 0 4px;font-size:24px;font-weight:700;letter-spacing:-.02em}
+.sub{margin:0 0 18px;color:var(--txt3);font-size:14px;font-weight:500}
+.card{background:#fff;border-radius:28px;padding:24px;box-shadow:0 1px 2px rgba(21,26,128,.05),0 18px 40px -24px rgba(21,26,128,.30)}
+.secao{margin-top:34px}
+/* upload */
+.drop{display:block;border:2px dashed var(--linha);border-radius:22px;padding:34px 18px;text-align:center;cursor:pointer;transition:border-color .2s,background .2s}
+.drop:hover,.drop.on{border-color:var(--verde);background:#f1fbf4}
+.drop .ico{width:58px;height:58px;margin:0 auto 12px;border-radius:50%;background:var(--azul);display:grid;place-items:center}
+.drop b{display:block;font-size:17px;font-weight:700}
+.drop small{display:block;margin-top:4px;color:var(--txt3);font-size:13px;font-weight:500}
+.campos{display:grid;grid-template-columns:1fr 1.4fr;gap:12px;margin-top:16px}
+.campos label{display:block;font-size:12px;font-weight:600;color:var(--txt2);margin:0 0 5px}
+.campos input{width:100%;font:500 14px Montserrat,sans-serif;color:var(--azul);padding:12px 14px;border:1px solid var(--linha);border-radius:14px;background:#fff;outline:0}
+.campos input:focus{border-color:var(--verde);box-shadow:0 0 0 4px rgba(0,184,54,.12)}
+.lista{margin-top:14px;display:flex;flex-direction:column;gap:8px}
+.arq{display:flex;align-items:center;gap:12px;padding:10px 12px;border-radius:14px;background:var(--claro)}
+.arq .tp{width:38px;height:38px;flex:none;border-radius:11px;background:#fff;display:grid;place-items:center;font-size:10px;font-weight:700;color:var(--azul3);text-transform:uppercase}
+.arq .nm{flex:1;min-width:0}
+.arq .nm b{display:block;font-size:13.5px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.arq .nm small{color:var(--txt3);font-size:12px;font-weight:500}
+.barra{height:5px;border-radius:5px;background:#e3e5f5;margin-top:6px;overflow:hidden}
+.barra i{display:block;height:100%;width:0;background:var(--verde);transition:width .3s}
+.arq .st{font-size:12px;font-weight:700;white-space:nowrap}
+.arq .st.ok{color:var(--verde-txt)} .arq .st.er{color:#c62828}
+.arq .x{border:0;background:none;color:var(--txt3);font-size:18px;cursor:pointer}
+.btn{border:0;border-radius:14px;padding:14px 22px;font:700 15px Montserrat,sans-serif;cursor:pointer}
+.btn.verde{background:var(--verde);color:#fff;box-shadow:0 10px 22px -12px rgba(0,184,54,.9)}
+.btn:disabled{opacity:.5;cursor:default}
+.acoes{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:16px;flex-wrap:wrap}
+.acoes small{color:var(--txt3);font-size:12.5px;font-weight:500}
+.envios{margin-top:22px;border-top:1px solid #eceefa;padding-top:16px}
+.envios h3{margin:0 0 10px;font-size:14px;font-weight:700}
+.envios li{list-style:none;display:flex;justify-content:space-between;gap:10px;padding:7px 0;font-size:13px;font-weight:500;color:var(--txt2);border-bottom:1px solid #f1f2fb}
+.envios ul{margin:0;padding:0}
+.envios .vazio{color:var(--txt3);font-size:13px}
+/* perfis */
+.perfis{display:grid;grid-template-columns:repeat(2,1fr);gap:18px}
+.perfil{padding:20px}
+.p-top{display:flex;align-items:center;gap:14px}
+.p-foto{width:62px;height:62px;flex:none;border-radius:50%;padding:3px;background:var(--verde)}
+.p-foto img,.p-foto span{width:100%;height:100%;border-radius:50%;object-fit:cover;display:grid;place-items:center;background:var(--azul);color:#fff;font-weight:700;font-size:20px;border:3px solid #fff}
+.p-nome{flex:1;min-width:0}
+.p-nome b{display:block;font-size:16px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.p-nome small{color:var(--txt3);font-size:13px;font-weight:500}
+.p-abrir{flex:none;text-decoration:none;background:var(--azul);color:#fff;font-size:12.5px;font-weight:700;padding:9px 14px;border-radius:12px}
+.p-num{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:16px 0 14px}
+.p-num div{background:var(--claro);border-radius:14px;padding:10px;text-align:center}
+.p-num b{display:block;font-size:18px;font-weight:700}
+.p-num small{color:var(--txt3);font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.08em}
+.p-grade{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+.p-grade a{position:relative;aspect-ratio:4/5;border-radius:12px;overflow:hidden;background:#e7e9f7;display:block}
+.p-grade img,.p-grade video{width:100%;height:100%;object-fit:cover;display:block;transition:transform .3s}
+.p-grade a:hover img{transform:scale(1.05)}
+.p-vazio{grid-column:1/-1;padding:18px;text-align:center;color:var(--txt3);font-size:13px;background:var(--claro);border-radius:14px}
+.rodape{text-align:center;color:var(--txt3);font-size:12.5px;font-weight:500;margin-top:40px}
+.rodape b{color:var(--azul)}
+.aviso{position:fixed;left:50%;bottom:22px;transform:translateX(-50%) translateY(120px);background:var(--azul);color:#fff;padding:12px 18px;border-radius:14px;font-size:14px;font-weight:600;transition:transform .3s;z-index:9}
+.aviso.on{transform:translateX(-50%)}
+.aviso:empty{display:none}
+.trava{min-height:100vh;display:grid;place-items:center;text-align:center;padding:24px;color:var(--txt2)}
+/* abertura animada */
+#intro{position:fixed;inset:0;z-index:50;display:grid;place-items:center;background:radial-gradient(900px 600px at 50% 45%,#1E25A0,#090C46);transition:opacity .7s ease,visibility .7s}
+#intro.sai{opacity:0;visibility:hidden}
+#intro .in{text-align:center;padding:24px}
+#intro img{width:min(72vw,460px);height:auto;opacity:0;transform:scale(.86) translateY(14px);filter:blur(6px);animation:iLogo 1s cubic-bezier(.2,.8,.2,1) .2s forwards}
+#intro .ln{width:0;height:5px;border-radius:5px;background:#00B836;margin:26px auto 18px;animation:iLinha .7s ease 1.1s forwards}
+#intro .sl{color:#fff;font-weight:600;font-size:clamp(17px,2.6vw,26px);letter-spacing:-.01em;opacity:0;transform:translateY(10px);animation:iTxt .7s ease 1.5s forwards}
+#intro .sl b{color:#00B836;font-weight:700}
+@keyframes iLogo{to{opacity:1;transform:none;filter:none}}
+@keyframes iLinha{to{width:72px}}
+@keyframes iTxt{to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){#intro img,#intro .ln,#intro .sl{animation:none;opacity:1;transform:none;filter:none;width:auto}#intro .ln{width:72px}}
+/* categorias e biblioteca */
+.cats{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.cat{border:1px solid var(--linha);background:#fff;color:var(--txt2);border-radius:99px;padding:9px 14px;font:600 13px Montserrat,sans-serif;cursor:pointer}
+.cat.on{background:var(--azul);border-color:var(--azul);color:#fff}
+.b-tabs{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}
+.b-lista{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:10px}
+.b-arq{display:flex;align-items:center;gap:10px;padding:12px;border-radius:16px;background:var(--claro);text-decoration:none}
+.b-arq .tp{width:40px;height:40px;flex:none;border-radius:12px;background:#fff;display:grid;place-items:center;font-size:10px;font-weight:700;color:var(--azul3);text-transform:uppercase;overflow:hidden}
+.b-arq .tp img{width:100%;height:100%;object-fit:cover}
+.b-arq b{display:block;font-size:13px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.b-arq small{color:var(--txt3);font-size:11.5px;font-weight:500}
+.b-arq div{min-width:0}
+.pin{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.pin input{font:600 18px Montserrat,sans-serif;letter-spacing:.3em;width:170px;padding:12px 14px;border:1px solid var(--linha);border-radius:14px;color:var(--azul);outline:0;text-align:center}
+.pin input:focus{border-color:var(--verde);box-shadow:0 0 0 4px rgba(0,184,54,.12)}
+html.tv #biblio{display:none}
+/* modo TV */
+html.tv #envio,html.tv .topo p{display:none}
+html.tv body{font-size:18px}
+html.tv .topo-in,html.tv .wrap{max-width:none;padding-left:4vw;padding-right:4vw}
+html.tv .topo h1{margin-top:18px;font-size:3vw}
+html.tv .secao{margin-top:2vw}
+html.tv .perfis{grid-template-columns:repeat(4,1fr);gap:1.6vw}
+html.tv .p-grade{grid-template-columns:repeat(3,1fr)}
+html.tv .p-grade a:nth-child(n+4){display:none}
+html.tv .topo-in{padding-top:2vw;padding-bottom:2vw}
+html.tv .topo h1{margin:1vw 0 0}
+html.tv .slogan{display:none}
+html.tv .p-foto{width:5vw;height:5vw}
+html.tv .p-nome b{font-size:1.4vw}
+html.tv .p-nome small{font-size:1vw}
+html.tv .p-num b{font-size:1.9vw}
+html.tv .p-num small{font-size:.75vw}
+html.tv .rodape{margin-top:2vw;font-size:1vw}
+html.tv .p-abrir{display:none}
+@media (max-width:760px){.perfis{grid-template-columns:1fr}.campos{grid-template-columns:1fr}.topo-l img{height:36px}}
+</style>
+</head><body>
+<div id="intro" aria-hidden="true"><div class="in"><img src="logo-branca-web.png" alt=""><div class="ln"></div><div class="sl">Forte no campo, <b>forte com você.</b></div></div></div>
+<header class="topo"><div class="topo-in">
+  <div class="topo-l"><img src="logo-branca-web.png" alt="IrrigaFort"><span class="pilula">Portal do cliente</span></div>
+  <h1>Portal <span>IrrigaFort</span></h1>
+  <p>Envie arquivos para a agência e acompanhe os perfis do grupo.</p>
+  <div class="slogan">Forte no campo, forte com você.</div>
+</div></header>
+
+<main class="wrap">
+  <section class="card" id="envio">
+    <p class="rotulo">Enviar arquivos</p>
+    <h2>Mande fotos, vídeos e documentos</h2>
+    <p class="sub">Tudo cai direto na pasta da IrrigaFort na agência. Até 30 MB por arquivo.</p>
+    <label class="drop" id="drop">
+      <input type="file" id="arq" multiple hidden>
+      <div class="ico"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 16V4"/><path d="m6 10 6-6 6 6"/><path d="M4 20h16"/></svg></div>
+      <b>Toque para escolher ou arraste aqui</b>
+      <small>Fotos, vídeos, PDF, planilhas, logos</small>
+    </label>
+    <div class="cats" id="cats"></div>
+    <div class="campos">
+      <div><label for="quem">Seu nome</label><input id="quem" placeholder="Quem está enviando"></div>
+      <div><label for="obs">Observação (opcional)</label><input id="obs" placeholder="Ex.: fotos da loja de Reserva para o post de sexta"></div>
+    </div>
+    <div class="lista" id="lista"></div>
+    <div class="acoes"><small id="resumo">Nenhum arquivo escolhido.</small><button class="btn verde" id="enviar" disabled>Enviar para a agência</button></div>
+    <div class="envios"><h3>Últimos envios</h3><ul id="envios"><li class="vazio">Carregando...</li></ul></div>
+  </section>
+
+  <section class="secao card" id="biblio">
+    <p class="rotulo">Arquivos da IrrigaFort</p>
+    <h2>Biblioteca</h2>
+    <p class="sub">Tudo o que já foi enviado, separado por categoria. Protegido por código de acesso.</p>
+    <div id="biblioCorpo"></div>
+  </section>
+
+  <section class="secao">
+    <p class="rotulo">Instagram do grupo</p>
+    <h2>Perfis das empresas</h2>
+    <p class="sub">Números e últimas publicações de cada perfil.</p>
+    <div class="perfis" id="perfis"></div>
+  </section>
+
+  <p class="rodape"><b>IrrigaFort</b> · Marialva · Reserva · Faxinal · Campo Grande<br>Portal feito pela LI-ON Group</p>
+</main>
+<div class="aviso" id="aviso"></div>
+
+<script>
+(function () {
+  var INTRO = document.getElementById('intro');
+  setTimeout(function () { INTRO.classList.add('sai'); setTimeout(function () { INTRO.remove(); }, 800); }, 3200);
+  INTRO.onclick = function () { INTRO.classList.add('sai'); };
+  var EXEC = 'https://script.google.com/macros/s/AKfycbyimzOHZXMS_SElbyAV_WH59SPS8Q82591F1XbcXxI8u7HP8RHA7__1qEvKpoL-0XWM/exec';
+  var MAX = 30 * 1024 * 1024;
+  var q = new URLSearchParams(location.search);
+  var T = 'irrigafort'; /* link curto: sistemalionmkt.com.br/irrigafort */
+  var DEMO = q.get('demo') === '1';
+  /* TV (Samsung, LG, Fire TV) ou ?tv: mostra só os perfis, em tela cheia, atualizando sozinho */
+  var TV = q.has('tv') || /Tizen|SMART-TV|SmartTV|Web0S|NetCast|AFT[A-Z]|BRAVIA|Android TV|GoogleTV/i.test(navigator.userAgent);
+  if (TV) document.documentElement.classList.add('tv');
+  var FILA = [];
+
+  function $(id) { return document.getElementById(id); }
+  function esc(s) { return String(s == null ? '' : s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+  function num(n) { n = +n || 0; return n >= 1e6 ? (n / 1e6).toFixed(1).replace('.', ',') + ' mi' : n >= 1e4 ? Math.round(n / 1e3) + ' mil' : n.toLocaleString('pt-BR'); }
+  function tam(b) { return b > 1048576 ? (b / 1048576).toFixed(1).replace('.', ',') + ' MB' : Math.max(1, Math.round(b / 1024)) + ' KB'; }
+  function aviso(t) { var a = $('aviso'); a.textContent = t; a.classList.add('on'); clearTimeout(aviso.t); aviso.t = setTimeout(function () { a.classList.remove('on'); }, 3200); }
+  function rpc(fn, args) {
+    return fetch(EXEC, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify({ rpc: fn, args: args }) })
+      .then(function (r) { return r.json(); })
+      .then(function (j) { if (!j || !j.ok) throw new Error((j && j.erro) || 'Erro'); return j.r; });
+  }
+
+  /* ---------- perfis ---------- */
+  function desenharPerfis(perfis) {
+    $('perfis').innerHTML = (perfis || []).map(function (p) {
+      var ult = (p.ultimos || []).slice(0, 6);
+      return '<article class="card perfil"><div class="p-top"><div class="p-foto">' +
+        (p.foto ? '<img src="' + esc(p.foto) + '" alt="" referrerpolicy="no-referrer">' : '<span>' + esc((p.nome || p.usuario || '?').charAt(0)) + '</span>') +
+        '</div><div class="p-nome"><b>' + esc(p.nome || p.usuario) + '</b><small>@' + esc(p.usuario) + '</small></div>' +
+        '<a class="p-abrir" target="_blank" rel="noopener" href="https://www.instagram.com/' + encodeURIComponent(p.usuario) + '/">Abrir</a></div>' +
+        '<div class="p-num"><div><b>' + num(p.seguidores) + '</b><small>Seguidores</small></div><div><b>' + num(p.publicacoes) + '</b><small>Posts</small></div><div><b>' + (p.posts30 == null ? '–' : num(p.posts30)) + '</b><small>Em 30 dias</small></div></div>' +
+        '<div class="p-grade">' + (ult.length ? ult.map(function (u) {
+          return '<a href="' + esc(u.link || ('https://www.instagram.com/' + p.usuario + '/')) + '" target="_blank" rel="noopener">' + (u.video ? '<video src="' + esc(u.img) + '#t=0.5" muted playsinline preload="metadata"></video>' : '<img loading="lazy" src="' + esc(u.img) + '" alt="" referrerpolicy="no-referrer">') + '</a>';
+        }).join('') : '<div class="p-vazio">Publicações ainda não disponíveis.</div>') + '</div></article>';
+    }).join('');
+  }
+  function desenharEnvios(l) {
+    $('envios').innerHTML = (l && l.length) ? l.slice(0, 8).map(function (e) {
+      return '<li><span>' + esc(e.nome) + (e.categoria ? ' · ' + esc(e.categoria) : '') + (e.quem ? ' · <b>' + esc(e.quem) + '</b>' : '') + '</span><span>' + esc(e.quando) + '</span></li>';
+    }).join('') : '<li class="vazio">Nenhum envio ainda.</li>';
+  }
+
+  var CATS = ['Propriedades de produtores', 'Fotos e vídeos', 'Logos e materiais', 'Documentos', 'Outros'];
+  var CAT = CATS[0];
+  function desenharCats() {
+    $('cats').innerHTML = CATS.map(function (c) { return '<button type="button" class="cat' + (c === CAT ? ' on' : '') + '" data-c="' + esc(c) + '">' + esc(c) + '</button>'; }).join('');
+  }
+  $('cats').onclick = function (e) { var b = e.target.closest('.cat'); if (b) { CAT = b.dataset.c; desenharCats(); } };
+  desenharCats();
+
+  /* ---------- biblioteca (com código de acesso) ---------- */
+  var PIN = ''; try { PIN = localStorage.getItem('irrigaPin') || ''; } catch (e) {}
+  var BIB = null, BCAT = '';
+  function desenharBiblio() {
+    var c = $('biblioCorpo');
+    if (!PIN) {
+      c.innerHTML = '<div class="pin"><input id="pinIn" inputmode="numeric" maxlength="8" placeholder="Código"><button class="btn verde" id="pinOk">Abrir biblioteca</button></div>';
+      $('pinOk').onclick = function () { PIN = $('pinIn').value.trim(); if (PIN) carregarBiblio(); };
+      return;
+    }
+    if (!BIB) { c.innerHTML = '<p class="sub">Carregando arquivos...</p>'; return; }
+    var cats = Object.keys(BIB); if (!BCAT || !BIB[BCAT]) BCAT = cats[0] || '';
+    var l = BIB[BCAT] || [];
+    c.innerHTML = '<div class="b-tabs">' + cats.map(function (k) { return '<button type="button" class="cat' + (k === BCAT ? ' on' : '') + '" data-b="' + esc(k) + '">' + esc(k) + ' · ' + BIB[k].length + '</button>'; }).join('') + '</div>' +
+      (l.length ? '<div class="b-lista">' + l.map(function (a) {
+        var ext = (a.nome.split('.').pop() || '').slice(0, 4);
+        return '<a class="b-arq" href="#" data-id="' + esc(a.id) + '"><span class="tp">' + (a.thumb ? '<img src="' + esc(a.thumb) + '" alt="" referrerpolicy="no-referrer">' : esc(ext)) + '</span><div><b>' + esc(a.nome) + '</b><small>' + esc(a.quando) + (a.tam ? ' · ' + tam(a.tam) : '') + '</small></div></a>';
+      }).join('') + '</div>' : '<p class="sub">Nenhum arquivo nesta categoria ainda.</p>');
+    [].forEach.call(c.querySelectorAll('[data-b]'), function (b) { b.onclick = function () { BCAT = b.dataset.b; desenharBiblio(); }; });
+    [].forEach.call(c.querySelectorAll('.b-arq[data-id]'), function (a) { a.onclick = function (ev) { ev.preventDefault(); baixar(a.dataset.id, a); }; });
+  }
+  function baixar(id, el) {
+    if (DEMO) return;
+    var sm = el.querySelector('small'), antes = sm.textContent; sm.textContent = 'Baixando...';
+    rpc('apiPortalBaixar', [T, PIN, id]).then(function (f) {
+      var bin = atob(f.dados), u8 = new Uint8Array(bin.length); for (var i = 0; i < bin.length; i++) u8[i] = bin.charCodeAt(i);
+      var url = URL.createObjectURL(new Blob([u8], { type: f.tipo })), a = document.createElement('a');
+      a.href = url; a.download = f.nome; document.body.appendChild(a); a.click(); a.remove(); setTimeout(function () { URL.revokeObjectURL(url); }, 4000);
+      sm.textContent = antes;
+    }, function (e) { sm.textContent = antes; aviso((e && e.message) || 'Não foi possível baixar.'); });
+  }
+  function carregarBiblio() {
+    if (DEMO) { BIB = { 'Propriedades de produtores': [{ nome: 'Fazenda Exemplo - CAR.pdf', quando: '28/12', link: '#', tam: 820000 }], 'Fotos e vídeos': [], 'Logos e materiais': [], 'Documentos': [], 'Outros': [] }; desenharBiblio(); return; }
+    BIB = null; desenharBiblio();
+    rpc('apiPortalBiblioteca', [T, PIN]).then(function (b) { try { localStorage.setItem('irrigaPin', PIN); } catch (e) {} BIB = b; desenharBiblio(); },
+      function () { try { localStorage.removeItem('irrigaPin'); } catch (e) {} PIN = ''; desenharBiblio(); aviso('Código incorreto.'); });
+  }
+
+  /* ---------- upload ---------- */
+  function desenharFila() {
+    $('lista').innerHTML = FILA.map(function (f, i) {
+      var ext = (f.file.name.split('.').pop() || '').slice(0, 4);
+      return '<div class="arq"><span class="tp">' + esc(ext) + '</span><div class="nm"><b>' + esc(f.file.name) + '</b><small>' + tam(f.file.size) + (f.erro ? ' · ' + esc(f.erro) : '') + '</small><div class="barra"><i style="width:' + (f.pct || 0) + '%"></i></div></div>' +
+        (f.st === 'ok' ? '<span class="st ok">Enviado ✓</span>' : f.st === 'er' ? '<span class="st er">Falhou</span>' : f.st === 'env' ? '<span class="st">' + (f.pct || 0) + '%</span>' : '<button class="x" data-i="' + i + '" aria-label="Remover">×</button>') + '</div>';
+    }).join('');
+    var pend = FILA.filter(function (f) { return !f.st; });
+    $('resumo').textContent = FILA.length ? (pend.length + ' arquivo' + (pend.length === 1 ? '' : 's') + ' para enviar') : 'Nenhum arquivo escolhido.';
+    $('enviar').disabled = !pend.length;
+  }
+  function adicionar(files) {
+    [].forEach.call(files, function (f) {
+      if (f.size > MAX) { aviso('"' + f.name + '" passa de 30 MB. Mande por WhatsApp ou link.'); return; }
+      FILA.push({ file: f });
+    });
+    desenharFila();
+  }
+  function lerB64(f) {
+    return new Promise(function (ok, er) {
+      var r = new FileReader();
+      r.onload = function () { ok(String(r.result).split(',')[1] || ''); };
+      r.onerror = er; r.readAsDataURL(f);
+    });
+  }
+  function enviarUm(f) {
+    f.st = 'env'; f.pct = 10; desenharFila();
+    var anda = setInterval(function () { if (f.pct < 90) { f.pct += 5; desenharFila(); } }, 700);
+    return lerB64(f.file).then(function (b64) {
+      if (DEMO) return new Promise(function (ok) { setTimeout(ok, 1200); });
+      return rpc('apiPortalEnviar', [T, { nome: f.file.name, tipo: f.file.type || 'application/octet-stream', dados: b64, quem: $('quem').value, obs: $('obs').value, categoria: CAT }]);
+    }).then(function () { clearInterval(anda); f.st = 'ok'; f.pct = 100; desenharFila(); },
+      function (e) { clearInterval(anda); f.st = 'er'; f.erro = (e && e.message) || 'erro'; desenharFila(); });
+  }
+  $('enviar').onclick = function () {
+    if (!$('quem').value.trim()) { $('quem').focus(); aviso('Escreva seu nome antes de enviar.'); return; }
+    try { localStorage.setItem('irrigaQuem', $('quem').value.trim()); } catch (e) {}
+    $('enviar').disabled = true;
+    var p = Promise.resolve();
+    FILA.forEach(function (f) { if (!f.st) p = p.then(function () { return enviarUm(f); }); });
+    p.then(function () {
+      var ok = FILA.filter(function (f) { return f.st === 'ok'; }).length;
+      aviso(ok ? 'Pronto! A agência já recebeu seus arquivos.' : 'Não foi possível enviar. Tente de novo.');
+      carregar(); if (PIN) carregarBiblio();
+    });
+  };
+  $('arq').onchange = function () { adicionar(this.files); this.value = ''; };
+  $('lista').onclick = function (e) { var b = e.target.closest('.x'); if (b) { FILA.splice(+b.dataset.i, 1); desenharFila(); } };
+  var dz = $('drop');
+  ['dragenter', 'dragover'].forEach(function (ev) { dz.addEventListener(ev, function (e) { e.preventDefault(); dz.classList.add('on'); }); });
+  ['dragleave', 'drop'].forEach(function (ev) { dz.addEventListener(ev, function (e) { e.preventDefault(); dz.classList.remove('on'); }); });
+  dz.addEventListener('drop', function (e) { adicionar(e.dataTransfer.files); });
+  try { $('quem').value = localStorage.getItem('irrigaQuem') || ''; } catch (e) {}
+
+  /* ---------- dados ---------- */
+  function carregar() {
+    if (DEMO) {
+      var img = function (c) { return 'data:image/svg+xml,' + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 50"><rect width="40" height="50" fill="' + c + '"/></svg>'); };
+      var u = function (c) { return [1, 2, 3, 4, 5, 6].map(function (i) { return { img: img(i % 2 ? c : '#232999') }; }); };
+      desenharPerfis([
+        { usuario: 'irrigafort', nome: 'IrrigaFort', seguidores: 0, publicacoes: 0, ultimos: u('#00B836') },
+        { usuario: 'irrigafort.solar', nome: 'IrrigaFort Solar', seguidores: 0, publicacoes: 0, ultimos: u('#3A40B0') },
+        { usuario: 'fortenergysolar', nome: 'Fortenergy', seguidores: 0, publicacoes: 0, ultimos: u('#00852A') },
+        { usuario: 'fortmudas_', nome: 'Fortmudas', seguidores: 0, publicacoes: 0, ultimos: u('#151A80') }
+      ]);
+      desenharEnvios([{ nome: 'fotos-loja-reserva.zip', quem: 'Exemplo', quando: 'hoje 10:42' }]);
+      return;
+    }
+    rpc('apiPortalDados', [T]).then(function (d) { desenharPerfis(d.perfis); desenharEnvios(d.envios); },
+      function () { $('perfis').innerHTML = '<div class="card p-vazio">Não foi possível carregar os perfis agora.</div>'; desenharEnvios([]); });
+  }
+  desenharFila(); carregar(); if (PIN || DEMO) carregarBiblio(); else desenharBiblio();
+  if (TV) setInterval(carregar, 10 * 60 * 1000);
+})();
+</script>
+</body></html>
