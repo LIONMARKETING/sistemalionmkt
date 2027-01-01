@@ -263,6 +263,7 @@ input[type=range]{accent-color:var(--roxo);width:100%}
 .rat-info svg{width:18px;height:18px;color:#F26B1D;flex:none}
 @media(max-width:600px){.rat-l{grid-template-columns:1fr 70px;}.rat-m2{display:none}}
 .tag.ratt{background:#FDE9DC;color:#B4470C;font-size:10px;letter-spacing:.06em;padding:2px 7px;vertical-align:1px;margin-left:4px}
+.tag.casa{background:#23262B;color:#fff;font-size:10px;letter-spacing:.04em;padding:2px 7px;vertical-align:1px;margin-left:4px;text-transform:uppercase}
 </style>
 </head>
 <body>
@@ -361,7 +362,7 @@ input[type=range]{accent-color:var(--roxo);width:100%}
   function etapaNome(id) { var e = (D.etapas || []).filter(function (x) { return x.id === id; })[0]; return e ? e.nome : ''; }
   function contaNome(id) { var c = (D.contas || []).filter(function (x) { return x.id === id; })[0]; return c ? c.nome : ''; }
   function stLanc(l) { if (l.status === 'pago') return 'pago'; return l.vencimento && l.vencimento < hoje() ? 'vencido' : 'pendente'; }
-  function tagPrev(l) { return (l.estimado === 'sim' ? ' <span class="tag prevt" title="Valor estimado, não é o valor exato">PREVISÃO</span>' : '') + (l.rateioId ? ' <span class="tag ratt" title="Rateado: ' + fmtPct(l.rateioPct) + ' de ' + brl(l.rateioTotal) + '">RATEIO ' + fmtPct(l.rateioPct) + '</span>' : ''); }
+  function tagPrev(l) { return casaDe(l) + (l.estimado === 'sim' ? ' <span class="tag prevt" title="Valor estimado, não é o valor exato">PREVISÃO</span>' : '') + (l.rateioId ? ' <span class="tag ratt" title="Rateado: ' + fmtPct(l.rateioPct) + ' de ' + brl(l.rateioTotal) + '">RATEIO ' + fmtPct(l.rateioPct) + '</span>' : ''); }
   function tagSt(l) {
     var s = stLanc(l);
     if (l.tipo === 'entrada') return s === 'pago' ? '<span class="tag ok">Recebido</span>' : '<span class="tag info">A receber</span>';
@@ -393,10 +394,11 @@ input[type=range]{accent-color:var(--roxo);width:100%}
 
   // ---------- navegação ----------
   function desenharNav() {
-    var h = '<div class="sec">Obras</div><button class="nav' + (!D ? ' on' : '') + '" data-ir="lista">' + ic('obras') + 'Todas as obras</button>';
+    var h = '<div class="sec">Obras</div><button class="nav' + (!D ? ' on' : '') + '" data-ir="lista">' + ic('obras') + 'Todas as obras</button>' +
+      (OBRAS.length > 1 || (D && D.global) ? '<button class="nav' + (D && D.global ? ' on' : '') + '" data-ir="global">' + ic('rel') + 'Visão global</button>' : '');
     if (D) {
       var venc = D.lanc.filter(function (l) { return l.tipo !== 'entrada' && stLanc(l) === 'vencido'; }).length;
-      h += '<div class="sec">' + esc(D.obra.nome) + '</div>' + ABAS.map(function (a) {
+      h += '<div class="sec">' + esc(D.obra.nome) + '</div>' + ABAS.filter(function (a) { return !D.global || ABAS_G.indexOf(a[0]) >= 0; }).map(function (a) {
         return '<button class="nav' + (ABA === a[0] ? ' on' : '') + '" data-aba="' + a[0] + '">' + ic(a[0]) + esc(a[1]) + (a[0] === 'pagar' && venc ? '<span class="qt">' + venc + '</span>' : '') + '</button>';
       }).join('');
     }
@@ -406,6 +408,7 @@ input[type=range]{accent-color:var(--roxo);width:100%}
     var b = e.target.closest('button'); if (!b) return;
     $('lado').classList.remove('on');
     if (b.dataset.ir === 'lista') { D = null; location.hash = ''; carregarLista(); return; }
+    if (b.dataset.ir === 'global') { abrirGlobal(D && D.global ? ABA : 'geral'); return; }
     if (b.dataset.aba) { ABA = b.dataset.aba; location.hash = D.obra.id + '/' + ABA; desenhar(); window.scrollTo(0, 0); }
   };
   function topo(titulo, sub, acoes) {
@@ -419,7 +422,7 @@ input[type=range]{accent-color:var(--roxo);width:100%}
   }
   function desenharLista() {
     desenharNav();
-    var h = topo('Obras', OBRAS.length ? OBRAS.length + ' obra' + (OBRAS.length > 1 ? 's' : '') + ' cadastrada' + (OBRAS.length > 1 ? 's' : '') : 'Cadastre sua primeira obra', '<button class="btn pri" data-acao="novaObra">' + ic('mais') + 'Nova obra</button>');
+    var h = topo('Obras', OBRAS.length ? OBRAS.length + ' obra' + (OBRAS.length > 1 ? 's' : '') + ' cadastrada' + (OBRAS.length > 1 ? 's' : '') : 'Cadastre sua primeira obra', (OBRAS.length > 1 ? '<button class="btn" data-acao="global">' + ic('rel') + 'Visão global</button>' : '') + '<button class="btn pri" data-acao="novaObra">' + ic('mais') + 'Nova obra</button>');
     if (!OBRAS.length) {
       h += '<div class="card"><div class="vazio" style="padding:60px 20px"><b>Nenhuma obra ainda</b>Crie uma obra para controlar financeiro, compras, mão de obra, documentos e previsões.<br><br><button class="btn pri" data-acao="novaObra">' + ic('mais') + 'Criar primeira obra</button></div></div>';
     } else {
@@ -450,12 +453,47 @@ input[type=range]{accent-color:var(--roxo);width:100%}
       carregando(false); desenhar();
     }).catch(function (e) { falha(e); D = null; carregarLista(); });
   }
-  function recarregar() { return rpc('apiObraDados', [K, D.obra.id]).then(function (d) { D = d; desenhar(); }); }
+  function recarregar() { if (D && D.global) return abrirGlobal(ABA); return rpc('apiObraDados', [K, D.obra.id]).then(function (d) { D = d; desenhar(); }); }
+  // ---------- visão global (todas as casas juntas) ----------
+  var ABAS_G = ['geral', 'lanc', 'pagar', 'caixa', 'prev', 'rel'];
+  function abrirGlobal(aba) {
+    carregando(true);
+    var pega = OBRAS.length ? Promise.resolve(OBRAS) : rpc('apiObras', [K]).then(function (l) { OBRAS = l || []; return OBRAS; });
+    return pega.then(function (os) {
+      return Promise.all(os.map(function (o) { return rpc('apiObraDados', [K, o.id]); }));
+    }).then(function (ds) {
+      var G = { global: true, lanc: [], contas: [], etapas: [], equipe: [], compras: [], docs: [], nomes: {} };
+      var et = {}, ordem = [];
+      ds.forEach(function (d) {
+        var o = d.obra; G.nomes[o.id] = o.nome;
+        var etMap = {};
+        (d.etapas || []).forEach(function (e) {
+          var k = 'g:' + e.nome; etMap[e.id] = k;
+          if (!et[k]) { et[k] = { id: k, nome: e.nome, orcado: 0, progresso: 0, ordem: e.ordem, _p: 0, _w: 0 }; ordem.push(k); }
+          var w = e.orcado || 1; et[k].orcado += e.orcado || 0; et[k]._p += w * (e.progresso || 0); et[k]._w += w;
+        });
+        (d.lanc || []).forEach(function (l) { G.lanc.push(Object.assign({}, l, { etapaId: etMap[l.etapaId] || '' })); });
+        (d.contas || []).forEach(function (c) { G.contas.push(Object.assign({}, c, { nome: c.nome + ' · ' + o.nome })); });
+        ['equipe', 'compras', 'docs'].forEach(function (k) { G[k] = G[k].concat(d[k] || []); });
+      });
+      G.etapas = ordem.map(function (k) { var e = et[k]; e.progresso = e._w ? Math.round(e._p / e._w) : 0; return e; });
+      var obs = ds.map(function (d) { return d.obra; });
+      G.obra = { id: 'global', nome: 'Visão global', status: '', endereco: obs.map(function (o) { return o.nome; }).join(' + '),
+        valorTerreno: obs.reduce(function (s, o) { return s + (+o.valorTerreno || 0); }, 0),
+        orcamento: obs.reduce(function (s, o) { return s + (+o.orcamento || 0); }, 0),
+        areaTerreno: 0 };
+      D = G; ABA = ABAS_G.indexOf(aba) >= 0 ? aba : 'geral'; FILTRO = {};
+      location.hash = 'global/' + ABA;
+      carregando(false); desenhar(); window.scrollTo(0, 0);
+    }).catch(function (e) { falha(e); D = null; carregarLista(); });
+  }
+  function casaDe(l) { return D && D.global ? ' <span class="tag casa">' + esc(D.nomes[l.obraId] || '') + '</span>' : ''; }
   function desenhar() {
     desenharNav();
     var o = D.obra, r = resumo();
     var acoes = '<button class="btn" data-acao="editarObra">' + ic('edit') + 'Editar obra</button><button class="btn" data-acao="lancComprov">' + ic('docs') + 'Lançar por comprovante</button><button class="btn pri" data-acao="novoLanc">' + ic('mais') + 'Novo lançamento</button>';
-    var h = topo(esc(o.nome), esc([o.endereco, o.proprietario ? 'Proprietário: ' + o.proprietario : '', o.previsaoFim ? 'Entrega prevista ' + dBR(o.previsaoFim) : ''].filter(Boolean).join(' · ')) + ' &nbsp;' + tagObra(o.status), acoes);
+    if (D.global) acoes = '<button class="btn" data-acao="imprimir">' + ic('print') + 'Imprimir</button>';
+    var h = D.global ? topo('Visão global', 'Todas as casas somadas: ' + esc(o.endereco)) : topo(esc(o.nome), esc([o.endereco, o.proprietario ? 'Proprietário: ' + o.proprietario : '', o.previsaoFim ? 'Entrega prevista ' + dBR(o.previsaoFim) : ''].filter(Boolean).join(' · ')) + ' &nbsp;' + tagObra(o.status), acoes);
     var saldoOrc = r.orc - r.comprometido;
     h += '<div class="grid kpis">' +
       kpi('Terreno', brlK(+o.valorTerreno || r.terPago + r.terPend), 'pago ' + brl(r.terPago) + (r.terPend ? ' · a pagar ' + brl(r.terPend) : '') + (o.areaTerreno ? ' · ' + String(o.areaTerreno).replace('.', ',') + ' m²' : '') + (!o.valorTerreno ? ' · informe o valor em Editar obra' : ''), '#8A8F96') +
@@ -683,7 +721,7 @@ input[type=range]{accent-color:var(--roxo);width:100%}
     var grupos = agruparPrev(pend, modo);
     var saldo = D.contas.reduce(function (s, c) { return s + saldoConta(c.id); }, 0);
     var link = D.obra.token ? location.origin + '/previsao?t=' + D.obra.token : '';
-    var h = '<div class="card pad" style="margin-bottom:14px"><div class="tit"><h3>Enviar previsão para outra pessoa</h3></div>' +
+    var h = D.global ? '' : '<div class="card pad" style="margin-bottom:14px"><div class="tit"><h3>Enviar previsão para outra pessoa</h3></div>' +
       '<p style="margin:0;color:var(--ink2)">Gere um link só de leitura com as contas a pagar desta obra, organizadas por data. Quem recebe não vê o restante do sistema e não consegue alterar nada.</p>' +
       (link ? '<div class="link-box"><code id="linkPrev">' + esc(link) + '</code><button class="btn sm" data-acao="copiarLink">Copiar</button><a class="btn sm" target="_blank" rel="noopener" href="https://wa.me/?text=' + encodeURIComponent('Previsão de pagamentos da obra ' + D.obra.nome + ': ' + link) + '">' + ic('zap') + 'WhatsApp</a><a class="btn sm" target="_blank" rel="noopener" href="' + esc(link) + '">Abrir</a><button class="btn sm ghost perigo" data-acao="novoLink" title="O link antigo para de funcionar">Trocar link</button></div>'
         : '<div style="margin-top:12px"><button class="btn pri" data-acao="gerarLink">' + ic('link') + 'Gerar link de previsão</button></div>') + '</div>';
@@ -726,6 +764,7 @@ input[type=range]{accent-color:var(--roxo);width:100%}
     var mesL = porChave(function (l) { return String(l.status === 'pago' ? (l.pagoEm || l.vencimento) : l.vencimento || '').slice(0, 7) || 'Sem data'; }, dentro).sort(function (a, b) { return a[0].localeCompare(b[0]); }).map(function (x) { return [x[0] === 'Sem data' ? x[0] : mesRot(x[0]), x[1]]; });
     return '<div class="topo" style="margin:0 0 12px"><div><h1 style="font-size:17px">Relatórios</h1><div class="sub">' + esc(D.obra.nome) + ' · gerado em ' + dBR(hoje()) + '</div></div><div class="acoes"><input type="date" class="btn" data-f="rde" value="' + esc(de) + '" title="De"><input type="date" class="btn" data-f="rate" value="' + esc(ate) + '" title="Até"><button class="btn" data-acao="csv">' + ic('baixar') + 'Planilha</button><button class="btn pri" data-acao="imprimir">' + ic('print') + 'Imprimir / PDF</button></div></div>' +
       '<div class="grid cols3" style="margin-bottom:14px">' + kpi('Total de saídas no período', brl(tot), '', '#F26B1D') + kpi('Terreno + construção', brl((+D.obra.valorTerreno || 0) + r.orc), 'terreno ' + brl(+D.obra.valorTerreno || 0) + ' · obra ' + brl(r.orc), '#8A8F96') + kpi('Orçamento x comprometido', brl(r.orc) + ' / ' + brl(r.comprometido), r.orc ? Math.round(r.comprometido / r.orc * 100) + '% do orçamento' : '', '#0f766e') + kpi('Andamento físico', r.prog + '%', 'média ponderada das etapas', '#059669') + '</div>' +
+      (D.global ? '<div class="card pad" style="margin-bottom:14px"><div class="tit"><h3>Por casa</h3></div>' + barrasSimples(porChave(function (l) { return D.nomes[l.obraId] || '—'; }, dentro), tot) + '</div>' : '') +
       '<div class="grid cols2"><div class="card pad"><div class="tit"><h3>Por categoria</h3></div>' + barrasSimples(porChave(function (l) { return l.categoria; }, dentro), tot) + '</div>' +
       '<div class="card pad"><div class="tit"><h3>Por fornecedor / prestador</h3></div>' + barrasSimples(porChave(function (l) { return l.fornecedor || 'Sem fornecedor'; }, dentro).slice(0, 10), tot) + '</div></div>' +
       '<div class="grid cols2" style="margin-top:14px"><div class="card pad"><div class="tit"><h3>Por mês</h3></div>' + barrasSimples(mesL, tot) + '</div>' +
@@ -1098,6 +1137,13 @@ input[type=range]{accent-color:var(--roxo);width:100%}
     if (!t) return;
     var ds = t.dataset;
     if (ds.obra) return abrirObra(ds.obra, 'geral');
+    if (ds.acao === 'global') return abrirGlobal('geral');
+    if (D && D.global) {
+      var lid = ds.lanc || ds.pagar || ds.anexos, lg = lid && D.lanc.filter(function (x) { return x.id === lid; })[0];
+      if (lg) { aviso('Abrindo ' + (D.nomes[lg.obraId] || 'a obra') + ' para alterar'); return abrirObra(lg.obraId, ABA === 'pagar' ? 'pagar' : 'lanc'); }
+      var bloq = (ds.acao && ['imprimir', 'menu', 'csv'].indexOf(ds.acao) < 0) || ds.conta || ds.etapa || ds.pro || ds.pagpro || ds.compra || ds.dellanc || ds.delconta || ds.delpro || ds.delcompra || ds.deletapa || ds.deldoc;
+      if (bloq) { e.preventDefault(); aviso('A visão global é só para consulta. Abra a casa para alterar.', true); return; }
+    }
     if (ds.abaIr) { ABA = ds.abaIr; location.hash = D.obra.id + '/' + ABA; return desenhar(); }
     if (ds.pagar) {
       var l = D.lanc.filter(function (x) { return x.id === ds.pagar; })[0];
@@ -1172,9 +1218,9 @@ input[type=range]{accent-color:var(--roxo);width:100%}
     }
   });
   function exportarCsv() {
-    var cab = ['Tipo', 'Descrição', 'Categoria', 'Etapa', 'Fornecedor', 'Valor', 'Vencimento', 'Situação', 'Pago em', 'Conta', 'Forma', 'Observações'];
+    var cab = ['Casa', 'Tipo', 'Descrição', 'Categoria', 'Etapa', 'Fornecedor', 'Valor', 'Vencimento', 'Situação', 'Previsão', 'Rateio %', 'Valor total rateado', 'Pago em', 'Conta', 'Forma', 'Observações'];
     var linhas = D.lanc.slice().sort(function (a, b) { return String(a.vencimento).localeCompare(String(b.vencimento)); }).map(function (l) {
-      return [l.tipo === 'entrada' ? 'Entrada' : 'Saída', l.descricao, l.categoria, etapaNome(l.etapaId), l.fornecedor, String(l.valor.toFixed(2)).replace('.', ','), dBR(l.vencimento), stLanc(l), l.pagoEm ? dBR(l.pagoEm) : '', contaNome(l.contaId), l.forma, l.obs];
+      return [D.global ? D.nomes[l.obraId] || '' : D.obra.nome, l.tipo === 'entrada' ? 'Entrada' : 'Saída', l.descricao, l.categoria, etapaNome(l.etapaId), l.fornecedor, String(l.valor.toFixed(2)).replace('.', ','), dBR(l.vencimento), stLanc(l), l.estimado === 'sim' ? 'sim' : '', l.rateioId ? String(l.rateioPct).replace('.', ',') : '', l.rateioId ? String((+l.rateioTotal).toFixed(2)).replace('.', ',') : '', l.pagoEm ? dBR(l.pagoEm) : '', contaNome(l.contaId), l.forma, l.obs];
     });
     var csv = '\ufeff' + [cab].concat(linhas).map(function (r) { return r.map(function (c) { c = String(c == null ? '' : c); return /[;"\n]/.test(c) ? '"' + c.replace(/"/g, '""') + '"' : c; }).join(';'); }).join('\r\n');
     var a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([csv], { type: 'text/csv;charset=utf-8' })); a.download = 'obra-' + D.obra.nome.replace(/[^\w]+/g, '-').toLowerCase() + '-lancamentos.csv'; a.click();
@@ -1187,7 +1233,7 @@ input[type=range]{accent-color:var(--roxo);width:100%}
     return;
   }
   var hs = location.hash.replace('#', '').split('/');
-  if (hs[0]) abrirObra(hs[0], hs[1] || 'geral'); else carregarLista();
+  if (hs[0] === 'global') abrirGlobal(hs[1] || 'geral'); else if (hs[0]) abrirObra(hs[0], hs[1] || 'geral'); else carregarLista();
 })();
 </script>
 </body>
