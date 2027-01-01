@@ -494,7 +494,7 @@ input[type=range]{accent-color:var(--roxo);width:100%}
       '<div class="card pad"><div class="tit"><h3>Saídas por mês</h3></div><div class="meses">' + meses.map(function (m) {
         return '<div class="mes" title="' + mesRot(m.ym) + ': pago ' + brl(m.pago) + ' · previsto ' + brl(m.prev) + '"><div class="col"><i style="height:' + (m.pago / maxM * 100) + '%"></i><i class="p" style="height:' + (m.prev / maxM * 100) + '%"></i></div><small>' + mesRot(m.ym) + '</small></div>';
       }).join('') + '</div><div class="legenda"><span><i style="background:var(--roxo)"></i>Pago</span><span><i style="background:#C9CCD1"></i>A pagar</span></div></div>' +
-      '<div class="card pad"><div class="tit"><h3>Gastos por categoria</h3></div>' + barrasSimples(cats, r.comprometido) + '</div></div>';
+      '<div class="card pad"><div class="tit"><h3>Gastos por categoria</h3></div>' + barrasSimples(cats, cats.reduce(function (t, x) { return t + x[1]; }, 0)) + '</div></div>';
   };
   function fluxoMensal(n) {
     var base = new Date(), out = [];
