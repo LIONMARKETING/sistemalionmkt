@@ -243,6 +243,26 @@ input[type=range]{accent-color:var(--roxo);width:100%}
 .btn.clip.tem{color:#F26B1D}
 .btn.clip b{font-size:11px;margin-left:1px}
 .campo.destaque select{border-color:#F26B1D;box-shadow:0 0 0 3px #FDE9DC}
+
+.tag.prevt{background:#23262B;color:#F9B58A;font-size:10px;letter-spacing:.08em;padding:2px 7px;vertical-align:1px;margin-left:4px}
+.chk{display:flex!important;align-items:center;gap:10px;border:1px dashed #F3B48E;background:#FEF4EC;border-radius:8px;padding:10px 12px;cursor:pointer;font-weight:500!important;font-size:13px!important;color:var(--ink2)!important}
+.chk input{width:18px;height:18px;accent-color:#F26B1D;flex:none}
+.chk b{color:#23262B}
+
+.rat{margin-top:10px;border:1px solid var(--linha,#E4E1DA);border-radius:10px;padding:12px;background:#fff}
+.rat-lista{display:flex;flex-direction:column;gap:6px;margin:10px 0}
+.rat-l{display:grid;grid-template-columns:1fr 80px 90px 110px;gap:8px;align-items:center;font-size:13px}
+.rat-l label{display:flex;align-items:center;gap:6px;font-weight:500;text-transform:none;letter-spacing:0;font-size:13px;color:var(--ink)}
+.rat-l small{color:var(--ink3)}
+.rat-m2{color:var(--ink3);font-size:12px}
+.rat-p{display:flex;align-items:center;gap:4px}.rat-p input{width:64px;padding:6px 8px;text-align:right}
+.rat-p input[readonly]{background:#F4F3F0;border-color:transparent}
+.rat-v{text-align:right;font-weight:600;font-variant-numeric:tabular-nums}
+.rat-tot{font-size:12.5px;color:var(--ink2)}.rat-tot .erro,.rat .erro{color:#C0392B}
+.rat-info{display:flex;gap:10px;align-items:center;background:#FEF4EC;border-radius:8px;padding:10px 12px;font-size:13px}
+.rat-info svg{width:18px;height:18px;color:#F26B1D;flex:none}
+@media(max-width:600px){.rat-l{grid-template-columns:1fr 70px;}.rat-m2{display:none}}
+.tag.ratt{background:#FDE9DC;color:#B4470C;font-size:10px;letter-spacing:.06em;padding:2px 7px;vertical-align:1px;margin-left:4px}
 </style>
 </head>
 <body>
@@ -341,6 +361,7 @@ input[type=range]{accent-color:var(--roxo);width:100%}
   function etapaNome(id) { var e = (D.etapas || []).filter(function (x) { return x.id === id; })[0]; return e ? e.nome : ''; }
   function contaNome(id) { var c = (D.contas || []).filter(function (x) { return x.id === id; })[0]; return c ? c.nome : ''; }
   function stLanc(l) { if (l.status === 'pago') return 'pago'; return l.vencimento && l.vencimento < hoje() ? 'vencido' : 'pendente'; }
+  function tagPrev(l) { return (l.estimado === 'sim' ? ' <span class="tag prevt" title="Valor estimado, não é o valor exato">PREVISÃO</span>' : '') + (l.rateioId ? ' <span class="tag ratt" title="Rateado: ' + fmtPct(l.rateioPct) + ' de ' + brl(l.rateioTotal) + '">RATEIO ' + fmtPct(l.rateioPct) + '</span>' : ''); }
   function tagSt(l) {
     var s = stLanc(l);
     if (l.tipo === 'entrada') return s === 'pago' ? '<span class="tag ok">Recebido</span>' : '<span class="tag info">A receber</span>';
@@ -468,7 +489,7 @@ input[type=range]{accent-color:var(--roxo);width:100%}
       '<div class="card pad"><div class="tit"><h3>Orçado x realizado por etapa</h3><button class="btn sm" data-aba-ir="etapas">Ajustar etapas</button></div>' + (barrasEt || '<div class="vazio">Cadastre as etapas da obra.</div>') +
       '<div class="legenda"><span><i style="background:#C9CCD1"></i>Orçado</span><span><i style="background:var(--roxo)"></i>Realizado (pago + a pagar)</span></div></div>' +
       '<div class="card pad"><div class="tit"><h3>Próximos pagamentos</h3><button class="btn sm" data-aba-ir="pagar">Ver todos</button></div>' +
-      (prox.length ? '<table><tbody>' + prox.map(function (l) { return '<tr><td>' + esc(l.descricao) + '<span class="mini">' + esc(l.fornecedor || l.categoria) + ' · ' + dBR(l.vencimento) + '</span></td><td class="num">' + brl(l.valor) + '<span class="mini">' + tagSt(l) + '</span></td></tr>'; }).join('') + '</tbody></table>' : '<div class="vazio"><b>Nada a pagar</b>Nenhuma conta pendente.</div>') + '</div></div>' +
+      (prox.length ? '<table><tbody>' + prox.map(function (l) { return '<tr><td>' + esc(l.descricao) + tagPrev(l) + '<span class="mini">' + esc(l.fornecedor || l.categoria) + ' · ' + dBR(l.vencimento) + '</span></td><td class="num">' + brl(l.valor) + '<span class="mini">' + tagSt(l) + '</span></td></tr>'; }).join('') + '</tbody></table>' : '<div class="vazio"><b>Nada a pagar</b>Nenhuma conta pendente.</div>') + '</div></div>' +
       '<div class="grid cols2" style="margin-top:14px">' +
       '<div class="card pad"><div class="tit"><h3>Saídas por mês</h3></div><div class="meses">' + meses.map(function (m) {
         return '<div class="mes" title="' + mesRot(m.ym) + ': pago ' + brl(m.pago) + ' · previsto ' + brl(m.prev) + '"><div class="col"><i style="height:' + (m.pago / maxM * 100) + '%"></i><i class="p" style="height:' + (m.prev / maxM * 100) + '%"></i></div><small>' + mesRot(m.ym) + '</small></div>';
@@ -531,7 +552,7 @@ input[type=range]{accent-color:var(--roxo);width:100%}
     return '<div class="tbl-wrap"><table><thead><tr><th>Descrição</th><th>Categoria</th>' + (comEtapa ? '<th>Etapa</th>' : '') + '<th>Vencimento</th><th>Status</th><th class="num">Valor</th><th></th></tr></thead><tbody>' +
       l.map(function (x) {
         var docs = D.docs.filter(function (d) { return d.lancId === x.id; }).length;
-        return '<tr><td><b style="font-weight:600">' + esc(x.descricao) + '</b><span class="mini">' + esc([x.fornecedor, x.forma, contaNome(x.contaId)].filter(Boolean).join(' · ')) + '</span></td><td>' + esc(x.categoria) + '</td>' + (comEtapa ? '<td>' + esc(etapaNome(x.etapaId) || '—') + '</td>' : '') +
+        return '<tr><td><b style="font-weight:600">' + esc(x.descricao) + '</b>' + tagPrev(x) + '<span class="mini">' + esc([x.fornecedor, x.forma, contaNome(x.contaId)].filter(Boolean).join(' · ')) + '</span></td><td>' + esc(x.categoria) + '</td>' + (comEtapa ? '<td>' + esc(etapaNome(x.etapaId) || '—') + '</td>' : '') +
           '<td>' + dBR(x.vencimento) + (x.pagoEm && x.status === 'pago' ? '<span class="mini">pago ' + dBR(x.pagoEm) + '</span>' : '') + '</td><td>' + tagSt(x) + '</td><td class="num ' + (x.tipo === 'entrada' ? 'valor-e' : 'valor-s') + '">' + (x.tipo === 'entrada' ? '+ ' : '') + brl(x.valor) + '</td>' +
           '<td class="num"><button class="btn sm ghost clip' + (docs ? ' tem' : '') + '" data-anexos="' + esc(x.id) + '" title="' + (docs ? docs + ' anexo(s) – ver ou anexar' : 'Anexar nota ou comprovante') + '">' + ic('clip') + (docs ? '<b>' + docs + '</b>' : '') + '</button> ' + (x.status !== 'pago' ? '<button class="btn sm" data-pagar="' + esc(x.id) + '" title="Marcar como pago">' + ic('check') + (x.tipo === 'entrada' ? 'Recebido' : 'Pagar') + '</button> ' : '') + '<button class="btn sm ghost" data-lanc="' + esc(x.id) + '" title="Editar">' + ic('edit') + '</button></td></tr>';
       }).join('') + '</tbody></table></div>';
@@ -673,7 +694,7 @@ input[type=range]{accent-color:var(--roxo);width:100%}
       var sai = 0, ent = 0; g.itens.forEach(function (l) { if (l.tipo === 'entrada') ent += l.valor; else sai += l.valor; });
       saldo += ent - sai;
       h += '<div class="semana"><header><b>' + g.rot + '</b>' + (g.venc ? '<span class="tag venc">atrasado</span>' : '') + '<span class="saldo-proj" style="background:' + (saldo < 0 ? 'var(--vermBg);color:var(--verm)' : 'var(--verdeBg);color:var(--verde)') + '">saldo projetado ' + brl(saldo) + '</span><span>' + brl(sai) + '</span></header><ul>' +
-        g.itens.map(function (l) { return '<li><span>' + dBR(l.vencimento) + '</span><span>' + esc(l.descricao) + (l.fornecedor ? ' · ' + esc(l.fornecedor) : '') + '</span><em' + (l.tipo === 'entrada' ? ' style="color:var(--verde)"' : '') + '>' + (l.tipo === 'entrada' ? '+ ' : '') + brl(l.valor) + '</em></li>'; }).join('') + '</ul></div>';
+        g.itens.map(function (l) { return '<li><span>' + dBR(l.vencimento) + '</span><span>' + esc(l.descricao) + (l.fornecedor ? ' · ' + esc(l.fornecedor) : '') + tagPrev(l) + '</span><em' + (l.tipo === 'entrada' ? ' style="color:var(--verde)"' : '') + '>' + (l.tipo === 'entrada' ? '+ ' : '') + brl(l.valor) + '</em></li>'; }).join('') + '</ul></div>';
     });
     return h + '</div>';
   };
@@ -791,6 +812,8 @@ input[type=range]{accent-color:var(--roxo);width:100%}
       campo('contaId', 'Conta / caixa', 'select', l.contaId, { ops: contaOps() }) +
       campo('forma', 'Forma de pagamento', 'select', l.forma, { ops: [['', '—']].concat(FORMAS) }) +
       (novo ? campo('parcelas', 'Parcelas', 'number', '1', { dica: 'Cria uma conta por mês, com o valor dividido' }) : '<div></div>') +
+      '<div class="campo full"><label class="chk"><input type="checkbox" name="estimado"' + (l.estimado === 'sim' ? ' checked' : '') + '><span><b>Apenas previsão</b> · valor estimado, ainda não é o valor exato</span></label></div>' +
+      (novo && !ent ? blocoRateio(l) : (l.rateioId ? '<div class="campo full"><div class="rat-info">' + ic('obras') + '<span>Lançamento <b>rateado</b>: esta casa ficou com <b>' + fmtPct(l.rateioPct) + '</b> de ' + brl(l.rateioTotal) + '. Alterar aqui muda só a parte desta casa.</span></div></div>' : '')) +
       campo('obs', 'Observações', 'textarea', l.obs, { full: true }) +
       '<div class="campo full"><label>Anexos (notas, comprovantes, recibos)</label>' + listaAnexos(l.id) + '<input type="file" name="_arq" multiple accept="image/*,application/pdf,.doc,.docx,.xls,.xlsx"><span class="dica" id="anexoDica">Os arquivos ficam guardados no Drive, na pasta da obra.</span></div>' + listaFornecedores(),
       !novo ? '<button type="button" class="btn perigo" data-dellanc="' + esc(l.id) + '">' + ic('lixo') + 'Excluir</button>' : '',
@@ -802,21 +825,29 @@ input[type=range]{accent-color:var(--roxo);width:100%}
         if (d.status !== 'pago') d.pagoEm = '';
         var arqs = frm.querySelector('[name=_arq]').files;
         var n = Math.max(1, Math.min(60, parseInt(d.parcelas, 10) || 1)); delete d.parcelas; delete d._arq;
+        d.estimado = d.estimado ? 'sim' : '';
+        var rat = novo && d.tipo !== 'entrada' ? lerRateio(frm) : null;
+        Object.keys(d).forEach(function (k) { if (k.charAt(0) === '_') delete d[k]; });
+        if (rat && rat.erro) { aviso(rat.erro, true); return false; }
         var base = Object.assign({}, l, d, { obraId: D.obra.id, valor: valor });
         var itens = [];
+        if (rat) {
+          if (n > 1) { aviso('Rateio e parcelas juntos não são permitidos. Use 1 parcela.', true); return false; }
+          return salvarRateio(base, rat, arqs);
+        }
         if (novo && n > 1) {
           var parte = Math.floor(valor / n * 100) / 100, resto = Math.round((valor - parte * n) * 100) / 100;
           for (var i = 0; i < n; i++) itens.push({ ent: 'lanc', reg: Object.assign({}, base, { descricao: base.descricao + ' (' + (i + 1) + '/' + n + ')', valor: i === 0 ? Math.round((parte + resto) * 100) / 100 : parte, vencimento: base.vencimento ? addMes(base.vencimento, i) : '', status: i === 0 ? base.status : 'pendente', pagoEm: i === 0 ? base.pagoEm : '' }) });
         } else itens.push({ ent: 'lanc', reg: base });
         return rpc('apiObraSalvarVarios', [K, itens]).then(function (rs) {
-          rs.forEach(function (x) { aplicar('lanc', x); });
+          rs.forEach(function (x) { if (x.obraId === D.obra.id) aplicar('lanc', x); });
           aviso(n > 1 ? n + ' parcelas lançadas' : 'Lançamento salvo');
           if (arqs && arqs.length) return enviarArquivos(arqs, ent ? 'Comprovantes' : (d.status === 'pago' ? 'Comprovantes' : 'Notas fiscais'), rs[0].id);
           desenhar();
         });
       },
       function (frm) {
-        ligarOcr(frm);
+        ligarOcr(frm); ligarRateio(frm);
         var seg = frm.querySelector('#segTipo');
         seg.onclick = function (e) {
           var b = e.target.closest('button'); if (!b) return;
@@ -826,6 +857,97 @@ input[type=range]{accent-color:var(--roxo);width:100%}
           formLanc(novo ? null : Object.assign({}, l, dados), novo ? dados : null);
         };
       });
+  }
+  // ---------- rateio entre casas ----------
+  function fmtPct(p) { return (Math.round((Number(p) || 0) * 10) / 10).toLocaleString('pt-BR') + '%'; }
+  function obrasRateio() { return OBRAS.filter(function (o) { return o.status !== 'Arquivada'; }); }
+  function blocoRateio() {
+    return '<div class="campo full"><label class="chk"><input type="checkbox" name="_rat" id="ratOn"><span><b>Ratear entre casas</b> · divide este custo entre obras (terreno comum, material comprado junto…)</span></label>' +
+      '<div class="rat" id="ratBox" hidden><div class="seg" id="ratModo"><button type="button" data-m="igual" class="on">Partes iguais</button><button type="button" data-m="m2">Pelo m² de cada casa</button><button type="button" data-m="manual">Manual (%)</button></div>' +
+      '<div id="ratLista" class="rat-lista"><div class="mini">Carregando obras…</div></div><div class="rat-tot" id="ratTot"></div></div></div>';
+  }
+  function ligarRateio(frm) {
+    var on = frm.querySelector('#ratOn'); if (!on) return;
+    var box = frm.querySelector('#ratBox'), lista = frm.querySelector('#ratLista'), modo = 'igual';
+    function valorTotal() { return parseVal(frm.querySelector('[name=valor]').value) || 0; }
+    function desenharL() {
+      var os = obrasRateio();
+      if (!os.some(function (o) { return o.id === D.obra.id; })) os.unshift(D.obra);
+      lista.innerHTML = os.map(function (o) {
+        var eu = o.id === D.obra.id;
+        return '<div class="rat-l" data-id="' + esc(o.id) + '" data-area="' + (Number(o.area) || 0) + '"><label><input type="checkbox" class="rk"' + (eu || os.length === 2 ? ' checked' : '') + '> <b>' + esc(o.nome) + '</b>' + (eu ? ' <small>(esta)</small>' : '') + '</label>' +
+          '<span class="rat-m2">' + (Number(o.area) ? (Number(o.area).toLocaleString('pt-BR') + ' m²') : 'sem m²') + '</span>' +
+          '<span class="rat-p"><input type="text" inputmode="decimal" class="rp" value=""' + (modo === 'manual' ? '' : ' readonly') + '>%</span><span class="rat-v"></span></div>';
+      }).join('');
+      calc();
+    }
+    function calc() {
+      var ls = [].slice.call(lista.querySelectorAll('.rat-l')), sel = ls.filter(function (r) { return r.querySelector('.rk').checked; });
+      var tot = valorTotal(), somaA = sel.reduce(function (a, r) { return a + Number(r.dataset.area); }, 0), aviso2 = '';
+      ls.forEach(function (r) {
+        var inp = r.querySelector('.rp'), ck = r.querySelector('.rk').checked;
+        inp.readOnly = modo !== 'manual';
+        var ex = 0;
+        if (!ck) { inp.value = ''; }
+        else if (modo === 'igual') ex = 100 / sel.length;
+        else if (modo === 'm2') ex = somaA > 0 ? Number(r.dataset.area) / somaA * 100 : 0;
+        if (ck && modo !== 'manual') inp.value = ex ? ex.toFixed(2).replace('.', ',') : '';
+        r.dataset.ex = ck && modo !== 'manual' ? ex : '';
+        var p = r.dataset.ex ? Number(r.dataset.ex) : (parseFloat(String(inp.value).replace(',', '.')) || 0);
+        r.querySelector('.rat-v').textContent = ck ? brl(tot * p / 100) : '';
+      });
+      if (modo === 'm2' && sel.some(function (r) { return !Number(r.dataset.area); })) aviso2 = 'Informe a área (m²) de cada casa em “Editar obra” para ratear pelo m².';
+      var soma = sel.reduce(function (a, r) { return a + (r.dataset.ex ? Number(r.dataset.ex) : (parseFloat(String(r.querySelector('.rp').value).replace(',', '.')) || 0)); }, 0);
+      frm.querySelector('#ratTot').innerHTML = aviso2 ? '<span class="erro">' + aviso2 + '</span>' : 'Total: <b>' + fmtPct(soma) + '</b>' + (Math.abs(soma - 100) > 0.05 ? ' <span class="erro">· precisa somar 100%</span>' : ' · ' + brl(tot));
+    }
+    on.onchange = function () {
+      box.hidden = !on.checked;
+      if (on.checked) { if (OBRAS.length) desenharL(); else rpc('apiObras', [K]).then(function (l) { OBRAS = l || []; desenharL(); }).catch(function () { lista.innerHTML = '<div class="erro">Não consegui carregar as obras.</div>'; }); }
+    };
+    frm.querySelector('#ratModo').onclick = function (e) {
+      var b = e.target.closest('button'); if (!b) return; modo = b.dataset.m;
+      [].forEach.call(this.children, function (x) { x.classList.toggle('on', x === b); }); calc();
+    };
+    lista.addEventListener('input', calc); lista.addEventListener('change', calc);
+    frm.querySelector('[name=valor]').addEventListener('input', calc);
+    frm._ratModo = function () { return modo; };
+  }
+  function lerRateio(frm) {
+    var on = frm.querySelector('#ratOn'); if (!on || !on.checked) return null;
+    var partes = [].slice.call(frm.querySelectorAll('.rat-l')).filter(function (r) { return r.querySelector('.rk').checked; }).map(function (r) {
+      return { obraId: r.dataset.id, nome: r.querySelector('b').textContent, pct: r.dataset.ex ? Number(r.dataset.ex) : (parseFloat(String(r.querySelector('.rp').value).replace(',', '.')) || 0) };
+    });
+    if (partes.length < 2) return { erro: 'Marque pelo menos 2 casas para ratear' };
+    var soma = partes.reduce(function (a, p) { return a + p.pct; }, 0);
+    if (partes.some(function (p) { return !(p.pct > 0); }) || Math.abs(soma - 100) > 0.05) return { erro: 'Os percentuais do rateio precisam somar 100%' };
+    var modo = frm._ratModo ? frm._ratModo() : 'igual';
+    return { partes: partes, modo: modo === 'm2' ? 'pelo m²' : modo === 'manual' ? 'manual' : 'partes iguais' };
+  }
+  function salvarRateio(base, rat, arqs) {
+    var outras = rat.partes.filter(function (p) { return p.obraId !== D.obra.id; });
+    var etNome = ((D.etapas || []).filter(function (e) { return e.id === base.etapaId; })[0] || {}).nome || '';
+    return Promise.all(outras.map(function (p) { return rpc('apiObraDados', [K, p.obraId]); })).then(function (ds) {
+      var mapa = {}; outras.forEach(function (p, i) { mapa[p.obraId] = ds[i]; });
+      var rid = 'r' + Date.now().toString(36), total = base.valor, acum = 0, itens = [];
+      rat.partes.forEach(function (p, i) {
+        var v = i === rat.partes.length - 1 ? Math.round((total - acum) * 100) / 100 : Math.round(total * p.pct) / 100; acum = Math.round((acum + v) * 100) / 100;
+        var reg = Object.assign({}, base, { id: '', obraId: p.obraId, valor: v, rateioId: rid, rateioTotal: total, rateioPct: Math.round(p.pct * 10000) / 10000,
+          obs: ((base.obs ? base.obs + '\n' : '') + 'Rateio ' + rat.modo + ': ' + fmtPct(p.pct) + ' de ' + brl(total) + ' (' + rat.partes.map(function (q) { return q.nome + ' ' + fmtPct(q.pct); }).join(' · ') + ')') });
+        if (p.obraId !== D.obra.id) {
+          var od = mapa[p.obraId] || {};
+          reg.contaId = ((od.contas || [])[0] || {}).id || '';
+          reg.etapaId = etNome ? (((od.etapas || []).filter(function (e) { return e.nome === etNome; })[0]) || {}).id || '' : '';
+        }
+        delete reg.id; itens.push({ ent: 'lanc', reg: reg });
+      });
+      return rpc('apiObraSalvarVarios', [K, itens]).then(function (rs) {
+        rs.forEach(function (x) { if (x.obraId === D.obra.id) aplicar('lanc', x); });
+        aviso('Rateado entre ' + rat.partes.length + ' casas');
+        var meu = rs.filter(function (x) { return x.obraId === D.obra.id; })[0];
+        if (arqs && arqs.length && meu) return enviarArquivos(arqs, base.status === 'pago' ? 'Comprovantes' : 'Notas fiscais', meu.id);
+        desenhar();
+      });
+    });
   }
   function listaAnexos(lancId) {
     var ds = lancId ? D.docs.filter(function (d) { return d.lancId === lancId; }) : [];

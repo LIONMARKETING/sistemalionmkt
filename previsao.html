@@ -53,6 +53,8 @@ body{margin:0;background:var(--bg);color:var(--ink);font-family:'Barlow',system-
 .kpi b{font-family:'Barlow Condensed',sans-serif;font-size:26px;font-weight:700}
 .kpi small{text-transform:uppercase;letter-spacing:.1em;font-size:10.5px}
 .grupo header b{font-family:'Barlow Condensed',sans-serif;font-size:17px;text-transform:uppercase;letter-spacing:.05em}
+.tag.prevt{background:#23262B;color:#F9B58A;font-size:10px;letter-spacing:.08em;padding:2px 7px;margin-left:4px;vertical-align:1px}
+.nota-prev{font-size:12px;color:var(--ink3);margin:-4px 0 12px}
 </style>
 </head>
 <body>
@@ -93,13 +95,13 @@ body{margin:0;background:var(--bg);color:var(--ink);font-family:'Barlow',system-
     DADOS.pendentes.forEach(function (l) { tot += l.valor; if (l.vencido) atras += l.valor; else if (l.vencimento && l.vencimento <= addDias(h, 30)) p30 += l.valor; });
     var html = '<div class="cab"><svg class="tri" viewBox="0 0 120 104" aria-hidden="true"><g fill="currentColor"><path d="M57 1 L57 21 L26 86 L2 99 Z"/><path d="M63 1 L118 99 L94 86 L63 21 Z"/></g><path fill="#F26B1D" d="M4 102 L26 89 L94 89 L116 102 Z"/></svg><div class="in"><span class="marcat">TRINO ENGENHARIA</span><h1>Previsão de pagamentos · ' + esc(o.nome) + '</h1><p>' + esc([o.endereco, o.proprietario].filter(Boolean).join(' · ')) + (o.endereco || o.proprietario ? ' · ' : '') + 'Atualizado em ' + dBR(DADOS.geradoEm.slice(0, 10)) + '</p></div><button onclick="print()">Imprimir / PDF</button></div>' +
       '<div class="kpis"><div class="kpi"><small>Total a pagar</small><b>' + brl(tot) + '</b></div><div class="kpi"><small>Próximos 30 dias</small><b>' + brl(p30) + '</b></div><div class="kpi"><small>Em atraso</small><b style="color:' + (atras ? 'var(--verm)' : 'inherit') + '">' + brl(atras) + '</b></div>' + '<div class="kpi"><small>Já pago até hoje</small><b>' + brl(DADOS.pago) + '</b></div>' + '</div>' +
-      '<div class="chips"><button class="chip' + (MODO === 'mes' ? ' on' : '') + '" data-m="mes">Por mês</button><button class="chip' + (MODO === 'semana' ? ' on' : '') + '" data-m="semana">Por semana</button></div>';
+      (DADOS.pendentes.some(function (l) { return l.estimado; }) ? '<p class="nota-prev">Itens marcados como PREVISÃO são estimativas e podem mudar.</p>' : '') + '<div class="chips"><button class="chip' + (MODO === 'mes' ? ' on' : '') + '" data-m="mes">Por mês</button><button class="chip' + (MODO === 'semana' ? ' on' : '') + '" data-m="semana">Por semana</button></div>';
     var gs = grupos();
     if (!gs.length) html += '<div class="estado"><b>Nenhum pagamento previsto</b><br>Tudo em dia.</div>';
     gs.forEach(function (g) {
       var s = g.itens.reduce(function (a, b) { return a + b.valor; }, 0);
       html += '<div class="grupo"><header><b>' + esc(g.rot) + '</b>' + (g.venc ? '<span class="tag">atrasado</span>' : '') + '<span>' + brl(s) + '</span></header>' +
-        g.itens.map(function (l) { return '<div class="item"><div class="d">' + dBR(l.vencimento) + '</div><div class="t"><b>' + esc(l.descricao) + '</b><small>' + esc([l.fornecedor, l.categoria, l.etapa].filter(Boolean).join(' · ')) + '</small></div><div class="v">' + brl(l.valor) + '</div></div>'; }).join('') + '</div>';
+        g.itens.map(function (l) { return '<div class="item"><div class="d">' + dBR(l.vencimento) + '</div><div class="t"><b>' + esc(l.descricao) + (l.estimado ? ' <span class="tag prevt">PREVISÃO</span>' : '') + '</b><small>' + esc([l.fornecedor, l.categoria, l.etapa].filter(Boolean).join(' · ')) + '</small></div><div class="v">' + brl(l.valor) + '</div></div>'; }).join('') + '</div>';
     });
     html += '<div class="rod">Trino Engenharia · documento somente leitura</div>';
     document.getElementById('app').innerHTML = html;
