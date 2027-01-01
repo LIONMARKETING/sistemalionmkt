@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Previsão de pagamentos</title>
+<meta name="robots" content="noindex,nofollow">
+<link rel="icon" type="image/png" href="/lion-192.png?v=1">
+<meta name="theme-color" content="#130a22">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f5f3fa;--ink:#1a1230;--ink2:#4b4466;--ink3:#8a84a3;--line:#e8e4f2;--line2:#f0edf7;--roxo:#7c3aed;--lilas:#ede9fe;--verm:#dc2626;--vermBg:#fef2f2;--verde:#059669;--amar:#d97706;--amarBg:#fffbeb}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:'Plus Jakarta Sans',system-ui,sans-serif;font-size:14px;-webkit-font-smoothing:antialiased}
+.wrap{max-width:860px;margin:0 auto;padding:28px 16px 60px}
+.cab{background:#130a22;color:#fff;border-radius:20px;padding:24px;display:flex;gap:16px;align-items:center;flex-wrap:wrap;position:relative;overflow:hidden}
+.cab:after{content:'';position:absolute;right:-60px;top:-60px;width:220px;height:220px;border-radius:50%;background:radial-gradient(circle,rgba(124,58,237,.55),transparent 70%)}
+.cab img{width:46px;height:46px;border-radius:12px;position:relative;z-index:1}
+.cab h1{margin:0;font-size:20px;font-weight:800;letter-spacing:-.02em}
+.cab p{margin:3px 0 0;color:#c9c2de;font-size:13px}
+.cab .in{position:relative;z-index:1;flex:1;min-width:200px}
+.cab button{position:relative;z-index:1;border:1px solid rgba(255,255,255,.25);background:rgba(255,255,255,.08);color:#fff;border-radius:10px;padding:9px 14px;font:inherit;font-weight:600;cursor:pointer}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;margin:16px 0}
+.kpi{background:#fff;border:1px solid var(--line);border-radius:16px;padding:14px 16px}
+.kpi small{color:var(--ink3);font-weight:600;font-size:12px}
+.kpi b{display:block;font-size:20px;font-weight:800;margin-top:5px}
+.grupo{background:#fff;border:1px solid var(--line);border-radius:16px;margin-bottom:12px;overflow:hidden}
+.grupo header{display:flex;align-items:center;gap:10px;padding:14px 18px;background:#fcfbfe;border-bottom:1px solid var(--line2)}
+.grupo header b{font-size:14px}
+.grupo header span{margin-left:auto;font-weight:800;font-variant-numeric:tabular-nums}
+.tag{font-size:11px;font-weight:700;border-radius:99px;padding:3px 9px;background:var(--vermBg);color:var(--verm)}
+.item{display:grid;grid-template-columns:90px 1fr auto;gap:12px;padding:11px 18px;border-bottom:1px solid var(--line2);align-items:center}
+.item:last-child{border-bottom:0}
+.item .d{color:var(--ink2);font-weight:600;font-size:13px}
+.item .t b{font-weight:600;display:block}
+.item .t small{color:var(--ink3);font-size:12px}
+.item .v{font-weight:800;font-variant-numeric:tabular-nums;white-space:nowrap}
+.rod{text-align:center;color:var(--ink3);font-size:12px;margin-top:22px}
+.estado{background:#fff;border:1px solid var(--line);border-radius:16px;padding:50px 20px;text-align:center;color:var(--ink2);margin-top:16px}
+.spin{width:30px;height:30px;border-radius:50%;border:3px solid var(--lilas);border-top-color:var(--roxo);animation:g .8s linear infinite;margin:0 auto}
+@keyframes g{to{transform:rotate(360deg)}}
+.chips{display:flex;gap:6px;margin:0 0 12px}
+.chip{border:1px solid var(--line);background:#fff;border-radius:99px;padding:6px 12px;font:inherit;font-weight:600;font-size:12.5px;cursor:pointer}
+.chip.on{background:#130a22;border-color:#130a22;color:#fff}
+@media (max-width:560px){.item{grid-template-columns:1fr auto}.item .d{grid-column:1/-1;font-size:12px}}
+@media print{body{background:#fff}.cab button,.chips{display:none}.grupo,.kpi{break-inside:avoid}.cab{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
+</style>
+</head>
+<body>
+<div class="wrap" id="app"><div class="estado"><div class="spin"></div></div></div>
+<script>
+(function () {
+  var EXEC = 'https://script.google.com/macros/s/AKfycbyimzOHZXMS_SElbyAV_WH59SPS8Q82591F1XbcXxI8u7HP8RHA7__1qEvKpoL-0XWM/exec';
+  var T = new URLSearchParams(location.search).get('t') || '';
+  var MESES_L = ['janeiro', 'fevereiro', 'março', 'abril', 'maio', 'junho', 'julho', 'agosto', 'setembro', 'outubro', 'novembro', 'dezembro'];
+  var BRL = new Intl.NumberFormat('pt-BR', { style: 'currency', currency: 'BRL' });
+  var DADOS = null, MODO = 'mes';
+  function brl(v) { return BRL.format(+v || 0); }
+  function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
+  function dBR(iso) { if (!iso) return 'sem data'; var p = String(iso).slice(0, 10).split('-'); return p[2] + '/' + p[1] + '/' + p[0]; }
+  function hoje() { var d = new Date(); return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); }
+  function addDias(iso, n) { var d = new Date(iso + 'T12:00:00'); d.setDate(d.getDate() + n); return d.toISOString().slice(0, 10); }
+  function estado(t) { document.getElementById('app').innerHTML = '<div class="estado">' + t + '</div>'; }
+  if (!T) { estado('<b>Link incompleto</b><br>Peça um novo link a quem enviou.'); return; }
+  fetch(EXEC, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify({ rpc: 'apiObraPrevisao', args: [T] }) })
+    .then(function (r) { return r.json(); })
+    .then(function (j) { if (!j || !j.ok) throw new Error((j && j.erro) || 'Erro'); DADOS = j.r; desenhar(); })
+    .catch(function (e) { estado('<b>Não foi possível abrir a previsão</b><br>' + esc(e.message) + '<br><br>O link pode ter sido trocado. Peça um novo a quem enviou.'); });
+
+  function grupos() {
+    var h = hoje(), m = {};
+    DADOS.pendentes.forEach(function (l) {
+      var k, rot, venc = false;
+      if (!l.vencimento) { k = '9999'; rot = 'Sem data definida'; }
+      else if (l.vencimento < h) { k = '0000'; rot = 'Em atraso'; venc = true; }
+      else if (MODO === 'mes') { k = l.vencimento.slice(0, 7); var p = k.split('-'); rot = MESES_L[+p[1] - 1].replace(/^./, function (c) { return c.toUpperCase(); }) + ' de ' + p[0]; }
+      else { var d = new Date(l.vencimento + 'T12:00:00'), dow = (d.getDay() + 6) % 7; d.setDate(d.getDate() - dow); var ini = d.toISOString().slice(0, 10); k = ini; rot = 'Semana de ' + dBR(ini).slice(0, 5) + ' a ' + dBR(addDias(ini, 6)).slice(0, 5); }
+      (m[k] = m[k] || { rot: rot, venc: venc, itens: [] }).itens.push(l);
+    });
+    return Object.keys(m).sort().map(function (k) { m[k].itens.sort(function (a, b) { return String(a.vencimento || '9').localeCompare(String(b.vencimento || '9')); }); return m[k]; });
+  }
+  function desenhar() {
+    var o = DADOS.obra, h = hoje(), tot = 0, atras = 0, p30 = 0;
+    DADOS.pendentes.forEach(function (l) { tot += l.valor; if (l.vencido) atras += l.valor; else if (l.vencimento && l.vencimento <= addDias(h, 30)) p30 += l.valor; });
+    var html = '<div class="cab"><img src="/lion-192.png?v=1" alt=""><div class="in"><h1>Previsão de pagamentos · ' + esc(o.nome) + '</h1><p>' + esc([o.endereco, o.proprietario].filter(Boolean).join(' · ')) + (o.endereco || o.proprietario ? ' · ' : '') + 'Atualizado em ' + dBR(DADOS.geradoEm.slice(0, 10)) + '</p></div><button onclick="print()">Imprimir / PDF</button></div>' +
+      '<div class="kpis"><div class="kpi"><small>Total a pagar</small><b>' + brl(tot) + '</b></div><div class="kpi"><small>Próximos 30 dias</small><b>' + brl(p30) + '</b></div><div class="kpi"><small>Em atraso</small><b style="color:' + (atras ? 'var(--verm)' : 'inherit') + '">' + brl(atras) + '</b></div>' + '<div class="kpi"><small>Já pago até hoje</small><b>' + brl(DADOS.pago) + '</b></div>' + '</div>' +
+      '<div class="chips"><button class="chip' + (MODO === 'mes' ? ' on' : '') + '" data-m="mes">Por mês</button><button class="chip' + (MODO === 'semana' ? ' on' : '') + '" data-m="semana">Por semana</button></div>';
+    var gs = grupos();
+    if (!gs.length) html += '<div class="estado"><b>Nenhum pagamento previsto</b><br>Tudo em dia.</div>';
+    gs.forEach(function (g) {
+      var s = g.itens.reduce(function (a, b) { return a + b.valor; }, 0);
+      html += '<div class="grupo"><header><b>' + esc(g.rot) + '</b>' + (g.venc ? '<span class="tag">atrasado</span>' : '') + '<span>' + brl(s) + '</span></header>' +
+        g.itens.map(function (l) { return '<div class="item"><div class="d">' + dBR(l.vencimento) + '</div><div class="t"><b>' + esc(l.descricao) + '</b><small>' + esc([l.fornecedor, l.categoria, l.etapa].filter(Boolean).join(' · ')) + '</small></div><div class="v">' + brl(l.valor) + '</div></div>'; }).join('') + '</div>';
+    });
+    html += '<div class="rod">Documento gerado pelo sistema LI-ON · somente leitura</div>';
+    document.getElementById('app').innerHTML = html;
+    [].forEach.call(document.querySelectorAll('[data-m]'), function (b) { b.onclick = function () { MODO = b.dataset.m; desenhar(); }; });
+  }
+})();
+</script>
+</body>
+</html>
