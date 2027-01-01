@@ -3,22 +3,22 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Obras · LI-ON</title>
-<link rel="icon" type="image/png" href="/lion-192.png?v=1">
-<link rel="apple-touch-icon" href="/lion-180.png?v=1">
-<meta name="theme-color" content="#130a22">
+<title>Obras · Trino Engenharia</title>
+<link rel="icon" type="image/png" href="/trino-192.png?v=1">
+<link rel="apple-touch-icon" href="/trino-180.png?v=1">
+<meta name="theme-color" content="#1D1F23">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700&family=Barlow+Condensed:wght@600;700;800&display=swap" rel="stylesheet">
 <style>
 :root{
-  --bg:#f5f3fa;--card:#fff;--ink:#1a1230;--ink2:#4b4466;--ink3:#8a84a3;--line:#e8e4f2;--line2:#f0edf7;
-  --roxo:#7c3aed;--roxo2:#6d28d9;--lilas:#ede9fe;--lilas2:#f5f3ff;--escuro:#130a22;
+  --bg:#F4F3F0;--card:#fff;--ink:#23262B;--ink2:#4A4E55;--ink3:#8A8F96;--line:#E3E1DC;--line2:#EFEDE9;
+  --roxo:#F26B1D;--roxo2:#D9590F;--lilas:#FDE9DC;--lilas2:#FEF4EC;--escuro:#1D1F23;--concreto:#8A8F96;--cimento:#EDEBE7;--cond:'Barlow Condensed','Barlow',sans-serif;
   --verde:#059669;--verdeBg:#ecfdf5;--verm:#dc2626;--vermBg:#fef2f2;--amar:#d97706;--amarBg:#fffbeb;--azul:#2563eb;--azulBg:#eff6ff;
   --r:16px;--sh:0 1px 2px rgba(20,10,40,.04),0 8px 24px rgba(20,10,40,.06);
 }
 *{box-sizing:border-box}
-html,body{margin:0;background:var(--bg);color:var(--ink);font-family:'Plus Jakarta Sans',system-ui,-apple-system,Segoe UI,Roboto,sans-serif;font-size:14px;-webkit-font-smoothing:antialiased}
+html,body{margin:0;background:var(--bg);color:var(--ink);font-family:'Barlow',system-ui,-apple-system,Segoe UI,Roboto,sans-serif;font-size:14px;-webkit-font-smoothing:antialiased}
 button,input,select,textarea{font:inherit;color:inherit}
 a{color:var(--roxo)}
 .app{display:flex;min-height:100vh}
@@ -42,7 +42,7 @@ a{color:var(--roxo)}
 .topo .sub{color:var(--ink3);font-weight:500;font-size:13px;margin-top:2px}
 .topo .acoes{margin-left:auto;display:flex;gap:8px;flex-wrap:wrap}
 .btn{display:inline-flex;align-items:center;gap:7px;border:1px solid var(--line);background:#fff;border-radius:10px;padding:9px 14px;font-weight:600;font-size:13px;cursor:pointer;white-space:nowrap;transition:.15s}
-.btn:hover{border-color:#d6cff0;background:var(--lilas2)}
+.btn:hover{border-color:#E8C7B0;background:var(--lilas2)}
 .btn svg{width:16px;height:16px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 .btn.pri{background:var(--roxo);border-color:var(--roxo);color:#fff}
 .btn.pri:hover{background:var(--roxo2)}
@@ -70,10 +70,10 @@ a{color:var(--roxo)}
 /* tabelas */
 .tbl-wrap{overflow:auto}
 table{width:100%;border-collapse:collapse}
-th{font-size:11.5px;font-weight:700;color:var(--ink3);text-transform:uppercase;letter-spacing:.05em;text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);white-space:nowrap;background:#fcfbfe}
+th{font-size:11.5px;font-weight:700;color:var(--ink3);text-transform:uppercase;letter-spacing:.05em;text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);white-space:nowrap;background:#FAF9F7}
 td{padding:11px 12px;border-bottom:1px solid var(--line2);vertical-align:middle}
 tr:last-child td{border-bottom:0}
-tbody tr:hover td{background:#fcfbff}
+tbody tr:hover td{background:#FFF8F3}
 td.num,th.num{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
 td .mini{display:block;color:var(--ink3);font-size:12px;margin-top:2px}
 .tag{display:inline-flex;align-items:center;gap:5px;font-size:11.5px;font-weight:700;border-radius:99px;padding:3px 9px;white-space:nowrap}
@@ -106,14 +106,14 @@ td .mini{display:block;color:var(--ink3);font-size:12px;margin-top:2px}
 .mes{flex:1;display:flex;flex-direction:column;align-items:center;gap:6px;min-width:0;height:100%}
 .mes .col{flex:1;width:100%;display:flex;align-items:flex-end;justify-content:center;gap:3px}
 .mes .col i{width:42%;max-width:26px;border-radius:6px 6px 2px 2px;background:var(--roxo);min-height:2px}
-.mes .col i.p{background:#c4b5fd}
+.mes .col i.p{background:#C9CCD1}
 .mes small{font-size:11px;color:var(--ink3);font-weight:600}
 .legenda{display:flex;gap:14px;font-size:12px;color:var(--ink3);font-weight:600;margin-top:8px}
 .legenda i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:5px;vertical-align:-1px}
 /* lista de obras */
 .obras{grid-template-columns:repeat(auto-fill,minmax(300px,1fr))}
 .obra{padding:18px;cursor:pointer;transition:.15s;display:flex;flex-direction:column;gap:12px}
-.obra:hover{transform:translateY(-2px);border-color:#d6cff0}
+.obra:hover{transform:translateY(-2px);border-color:#E8C7B0}
 .obra h3{margin:0;font-size:16px;font-weight:800;letter-spacing:-.01em}
 .obra p{margin:2px 0 0;color:var(--ink3);font-size:12.5px;font-weight:500}
 .obra .nums{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
@@ -131,7 +131,7 @@ td .mini{display:block;color:var(--ink3);font-size:12px;margin-top:2px}
 .modal header h2{margin:0;font-size:17px;font-weight:800}
 .modal header button{margin-left:auto}
 .modal .corpo{padding:18px 20px;display:grid;grid-template-columns:1fr 1fr;gap:12px 14px}
-.modal footer{display:flex;gap:8px;justify-content:flex-end;padding:14px 20px;border-top:1px solid var(--line);background:#fcfbfe;border-radius:0 0 18px 18px}
+.modal footer{display:flex;gap:8px;justify-content:flex-end;padding:14px 20px;border-top:1px solid var(--line);background:#FAF9F7;border-radius:0 0 18px 18px}
 .campo{display:flex;flex-direction:column;gap:5px;min-width:0}
 .campo.full{grid-column:1/-1}
 .campo label{font-size:12px;font-weight:700;color:var(--ink2)}
@@ -159,7 +159,7 @@ input[type=range]{accent-color:var(--roxo);width:100%}
 .doc b{display:block;font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .doc small{color:var(--ink3);font-size:11.5px}
 .doc .in{min-width:0;flex:1}
-.drop{border:2px dashed #d6cff0;border-radius:14px;padding:22px;text-align:center;color:var(--ink2);font-weight:600;background:var(--lilas2);cursor:pointer;transition:.15s}
+.drop{border:2px dashed #E8C7B0;border-radius:14px;padding:22px;text-align:center;color:var(--ink2);font-weight:600;background:var(--lilas2);cursor:pointer;transition:.15s}
 .drop.on,.drop:hover{border-color:var(--roxo);background:var(--lilas)}
 .drop small{display:block;color:var(--ink3);font-weight:500;margin-top:4px}
 .link-box{display:flex;gap:8px;align-items:center;background:var(--lilas2);border:1px solid var(--lilas);border-radius:12px;padding:10px 12px;margin-top:10px;flex-wrap:wrap}
@@ -191,13 +191,51 @@ input[type=range]{accent-color:var(--roxo);width:100%}
   body,.main{background:#fff;padding:0}
   .card{box-shadow:none;break-inside:avoid}
 }
+
+/* ===== Trino Engenharia ===== */
+.lado{background:#1D1F23;border-right:0;color:#C9CCD1}
+.marca{padding:6px 8px 4px;gap:12px}
+.marca .tri{width:44px;height:38px;color:#EDEBE7;flex:none}
+.marca b{font-family:var(--cond);font-size:28px;font-weight:800;letter-spacing:.02em;line-height:.9;color:#fff}
+.marca small{display:block;font-size:10.5px;font-weight:600;letter-spacing:.42em;color:#EDEBE7;margin-top:3px}
+.marca-sub{font-size:11px;color:#8A8F96;font-weight:600;letter-spacing:.14em;text-transform:uppercase;padding:2px 10px 14px;border-bottom:1px solid #2E3137;margin-bottom:4px}
+.lado .sec{color:#8A8F96;letter-spacing:.16em}
+.nav{color:#C9CCD1}
+.nav:hover{background:#2A2D33;color:#fff}
+.nav.on{background:#F26B1D;color:#fff}
+.nav .qt{background:#fff;color:#D9590F}
+.nav.on .qt{background:#fff}
+.lado .rod{border-top:1px solid #2E3137}
+.topo h1{font-family:var(--cond);font-size:30px;font-weight:800;letter-spacing:.01em;text-transform:uppercase;line-height:1}
+.topo .sub{margin-top:6px}
+.kpi small{text-transform:uppercase;letter-spacing:.1em;font-size:10.5px}
+.kpi b{font-family:var(--cond);font-size:26px;font-weight:700;letter-spacing:.01em}
+.tit h3{font-family:var(--cond);font-size:17px;font-weight:700;text-transform:uppercase;letter-spacing:.06em}
+.obra h3{font-family:var(--cond);font-size:21px;font-weight:800;letter-spacing:.01em;text-transform:uppercase}
+.modal header h2{font-family:var(--cond);font-size:21px;font-weight:800;text-transform:uppercase;letter-spacing:.03em}
+.card{border-radius:8px;box-shadow:0 1px 2px rgba(29,31,35,.05)}
+.kpi{border-top:3px solid var(--line)}
+.btn{border-radius:6px}
+.btn.pri{box-shadow:none}
+.chip.on{background:#23262B;border-color:#23262B}
+.tag.roxo{background:#FDE9DC;color:#C2500D}
+.cab-obra .ic{background:#23262B;border-radius:8px}
+.cab-obra .ic svg{stroke:#F26B1D}
+.seg button.on{box-shadow:inset 0 -2px 0 #F26B1D}
+.modal{border-radius:10px}
+.modal footer{border-radius:0 0 10px 10px}
+.campo input:focus,.campo select:focus,.campo textarea:focus{box-shadow:0 0 0 3px #FDE9DC}
+.drop{border-radius:8px}
+.spin{border-color:#FDE9DC;border-top-color:#F26B1D}
+.aviso{background:#23262B;border-left:4px solid #F26B1D}
+@media print{.lado{display:none}}
 </style>
 </head>
 <body>
 <div class="carreg" id="carreg"><div class="spin"></div></div>
 <div class="app">
   <aside class="lado" id="lado">
-    <div class="marca"><img src="/lion-192.png?v=1" alt=""><div><b>Obras</b><small>LI-ON · gestão de obras</small></div></div>
+    <div class="marca"><svg class="tri" viewBox="0 0 120 104" aria-hidden="true"><g fill="currentColor"><path d="M57 1 L57 21 L26 86 L2 99 Z"/><path d="M63 1 L118 99 L94 86 L63 21 Z"/></g><path fill="#F26B1D" d="M4 102 L26 89 L94 89 L116 102 Z"/></svg><div><b>TRINO</b><small>ENGENHARIA</small></div></div><div class="marca-sub">Gestão de obras</div>
     <div id="navObras"></div>
     <div class="rod">
       <a class="nav" href="/aprovacoes" id="voltarSis"><svg viewBox="0 0 24 24"><path d="M15 18l-6-6 6-6"/></svg>Voltar ao sistema</a>
@@ -350,7 +388,7 @@ input[type=range]{accent-color:var(--roxo);width:100%}
       var tot = { orc: 0, pago: 0, pend: 0, venc: 0 };
       OBRAS.forEach(function (o) { tot.orc += +o.orcamento || 0; tot.pago += o.resumo.pago; tot.pend += o.resumo.pendente; tot.venc += o.resumo.vencido; });
       h += '<div class="grid kpis">' +
-        kpi('Orçamento total', brlK(tot.orc), '', '#7c3aed') + kpi('Já pago', brlK(tot.pago), '', '#059669') +
+        kpi('Orçamento total', brlK(tot.orc), '', '#F26B1D') + kpi('Já pago', brlK(tot.pago), '', '#059669') +
         kpi('A pagar', brlK(tot.pend), '', '#d97706') + kpi('Vencido', brlK(tot.venc), tot.venc ? 'precisa de atenção' : 'tudo em dia', '#dc2626') + '</div>';
       h += '<div class="grid obras">' + OBRAS.map(function (o) {
         var r = o.resumo, orc = +o.orcamento || 0, pct = orc ? Math.min(100, Math.round((r.pago + r.pendente) / orc * 100)) : 0;
@@ -382,7 +420,7 @@ input[type=range]{accent-color:var(--roxo);width:100%}
     var h = topo(esc(o.nome), esc([o.endereco, o.proprietario ? 'Proprietário: ' + o.proprietario : '', o.previsaoFim ? 'Entrega prevista ' + dBR(o.previsaoFim) : ''].filter(Boolean).join(' · ')) + ' &nbsp;' + tagObra(o.status), acoes);
     var saldoOrc = r.orc - r.comprometido;
     h += '<div class="grid kpis">' +
-      kpi('Orçamento', brlK(r.orc), r.orc ? Math.round(r.comprometido / r.orc * 100) + '% comprometido' : 'defina em Editar obra', '#7c3aed') +
+      kpi('Orçamento', brlK(r.orc), r.orc ? Math.round(r.comprometido / r.orc * 100) + '% comprometido' : 'defina em Editar obra', '#F26B1D') +
       kpi('Pago', brlK(r.pago), 'saídas já pagas', '#059669') +
       kpi('A pagar', brlK(r.pend), brlK(r.prox30) + ' nos próximos 30 dias', '#d97706') +
       kpi('Vencido', brlK(r.venc), r.venc ? 'pague ou reagende' : 'nada vencido', '#dc2626') +
@@ -400,7 +438,7 @@ input[type=range]{accent-color:var(--roxo);width:100%}
     var et = D.etapas.slice().sort(function (a, b) { return a.ordem - b.ordem; });
     var barrasEt = et.map(function (e) {
       var real = realizadoEtapa(e.id), orc = e.orcado || 0, max = Math.max(orc, real, 1);
-      return '<div class="linha-barra"><span title="' + esc(e.nome) + '">' + esc(e.nome) + '</span><div class="duo"><div class="barra"><i style="width:' + (orc / max * 100) + '%;background:#c4b5fd"></i></div><div class="barra"><i class="' + (real > orc && orc ? 'r' : '') + '" style="width:' + (real / max * 100) + '%"></i></div></div><em>' + brlK(real) + '<br><small style="color:var(--ink3)">de ' + brlK(orc) + '</small></em></div>';
+      return '<div class="linha-barra"><span title="' + esc(e.nome) + '">' + esc(e.nome) + '</span><div class="duo"><div class="barra"><i style="width:' + (orc / max * 100) + '%;background:#C9CCD1"></i></div><div class="barra"><i class="' + (real > orc && orc ? 'r' : '') + '" style="width:' + (real / max * 100) + '%"></i></div></div><em>' + brlK(real) + '<br><small style="color:var(--ink3)">de ' + brlK(orc) + '</small></em></div>';
     }).join('');
     var prox = D.lanc.filter(function (l) { return l.tipo !== 'entrada' && l.status !== 'pago'; })
       .sort(function (a, b) { return String(a.vencimento || '9').localeCompare(String(b.vencimento || '9')); }).slice(0, 8);
@@ -409,13 +447,13 @@ input[type=range]{accent-color:var(--roxo);width:100%}
     var cats = porChave(function (l) { return l.categoria || 'Outros'; });
     return '<div class="grid cols2">' +
       '<div class="card pad"><div class="tit"><h3>Orçado x realizado por etapa</h3><button class="btn sm" data-aba-ir="etapas">Ajustar etapas</button></div>' + (barrasEt || '<div class="vazio">Cadastre as etapas da obra.</div>') +
-      '<div class="legenda"><span><i style="background:#c4b5fd"></i>Orçado</span><span><i style="background:var(--roxo)"></i>Realizado (pago + a pagar)</span></div></div>' +
+      '<div class="legenda"><span><i style="background:#C9CCD1"></i>Orçado</span><span><i style="background:var(--roxo)"></i>Realizado (pago + a pagar)</span></div></div>' +
       '<div class="card pad"><div class="tit"><h3>Próximos pagamentos</h3><button class="btn sm" data-aba-ir="pagar">Ver todos</button></div>' +
       (prox.length ? '<table><tbody>' + prox.map(function (l) { return '<tr><td>' + esc(l.descricao) + '<span class="mini">' + esc(l.fornecedor || l.categoria) + ' · ' + dBR(l.vencimento) + '</span></td><td class="num">' + brl(l.valor) + '<span class="mini">' + tagSt(l) + '</span></td></tr>'; }).join('') + '</tbody></table>' : '<div class="vazio"><b>Nada a pagar</b>Nenhuma conta pendente.</div>') + '</div></div>' +
       '<div class="grid cols2" style="margin-top:14px">' +
       '<div class="card pad"><div class="tit"><h3>Saídas por mês</h3></div><div class="meses">' + meses.map(function (m) {
         return '<div class="mes" title="' + mesRot(m.ym) + ': pago ' + brl(m.pago) + ' · previsto ' + brl(m.prev) + '"><div class="col"><i style="height:' + (m.pago / maxM * 100) + '%"></i><i class="p" style="height:' + (m.prev / maxM * 100) + '%"></i></div><small>' + mesRot(m.ym) + '</small></div>';
-      }).join('') + '</div><div class="legenda"><span><i style="background:var(--roxo)"></i>Pago</span><span><i style="background:#c4b5fd"></i>A pagar</span></div></div>' +
+      }).join('') + '</div><div class="legenda"><span><i style="background:var(--roxo)"></i>Pago</span><span><i style="background:#C9CCD1"></i>A pagar</span></div></div>' +
       '<div class="card pad"><div class="tit"><h3>Gastos por categoria</h3></div>' + barrasSimples(cats, r.comprometido) + '</div></div>';
   };
   function fluxoMensal(n) {
@@ -647,7 +685,7 @@ input[type=range]{accent-color:var(--roxo);width:100%}
     var compL = Object.keys(comp).map(function (k) { return [k, comp[k]]; }).sort(function (a, b) { return b[1] - a[1]; }).slice(0, 10);
     var mesL = porChave(function (l) { return String(l.status === 'pago' ? (l.pagoEm || l.vencimento) : l.vencimento || '').slice(0, 7) || 'Sem data'; }, dentro).sort(function (a, b) { return a[0].localeCompare(b[0]); }).map(function (x) { return [x[0] === 'Sem data' ? x[0] : mesRot(x[0]), x[1]]; });
     return '<div class="topo" style="margin:0 0 12px"><div><h1 style="font-size:17px">Relatórios</h1><div class="sub">' + esc(D.obra.nome) + ' · gerado em ' + dBR(hoje()) + '</div></div><div class="acoes"><input type="date" class="btn" data-f="rde" value="' + esc(de) + '" title="De"><input type="date" class="btn" data-f="rate" value="' + esc(ate) + '" title="Até"><button class="btn" data-acao="csv">' + ic('baixar') + 'Planilha</button><button class="btn pri" data-acao="imprimir">' + ic('print') + 'Imprimir / PDF</button></div></div>' +
-      '<div class="grid cols3" style="margin-bottom:14px">' + kpi('Total de saídas no período', brl(tot), '', '#7c3aed') + kpi('Orçamento x comprometido', brl(r.orc) + ' / ' + brl(r.comprometido), r.orc ? Math.round(r.comprometido / r.orc * 100) + '% do orçamento' : '', '#0f766e') + kpi('Andamento físico', r.prog + '%', 'média ponderada das etapas', '#059669') + '</div>' +
+      '<div class="grid cols3" style="margin-bottom:14px">' + kpi('Total de saídas no período', brl(tot), '', '#F26B1D') + kpi('Orçamento x comprometido', brl(r.orc) + ' / ' + brl(r.comprometido), r.orc ? Math.round(r.comprometido / r.orc * 100) + '% do orçamento' : '', '#0f766e') + kpi('Andamento físico', r.prog + '%', 'média ponderada das etapas', '#059669') + '</div>' +
       '<div class="grid cols2"><div class="card pad"><div class="tit"><h3>Por categoria</h3></div>' + barrasSimples(porChave(function (l) { return l.categoria; }, dentro), tot) + '</div>' +
       '<div class="card pad"><div class="tit"><h3>Por fornecedor / prestador</h3></div>' + barrasSimples(porChave(function (l) { return l.fornecedor || 'Sem fornecedor'; }, dentro).slice(0, 10), tot) + '</div></div>' +
       '<div class="grid cols2" style="margin-top:14px"><div class="card pad"><div class="tit"><h3>Por mês</h3></div>' + barrasSimples(mesL, tot) + '</div>' +

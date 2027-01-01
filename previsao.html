@@ -5,16 +5,16 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Previsão de pagamentos</title>
 <meta name="robots" content="noindex,nofollow">
-<link rel="icon" type="image/png" href="/lion-192.png?v=1">
-<meta name="theme-color" content="#130a22">
-<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="icon" type="image/png" href="/trino-192.png?v=1">
+<meta name="theme-color" content="#1D1F23">
+<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700&family=Barlow+Condensed:wght@600;700;800&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#f5f3fa;--ink:#1a1230;--ink2:#4b4466;--ink3:#8a84a3;--line:#e8e4f2;--line2:#f0edf7;--roxo:#7c3aed;--lilas:#ede9fe;--verm:#dc2626;--vermBg:#fef2f2;--verde:#059669;--amar:#d97706;--amarBg:#fffbeb}
+:root{--bg:#F4F3F0;--ink:#23262B;--ink2:#4A4E55;--ink3:#8A8F96;--line:#E3E1DC;--line2:#EFEDE9;--roxo:#F26B1D;--lilas:#FDE9DC;--verm:#dc2626;--vermBg:#fef2f2;--verde:#059669;--amar:#d97706;--amarBg:#fffbeb}
 *{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--ink);font-family:'Plus Jakarta Sans',system-ui,sans-serif;font-size:14px;-webkit-font-smoothing:antialiased}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:'Barlow',system-ui,sans-serif;font-size:14px;-webkit-font-smoothing:antialiased}
 .wrap{max-width:860px;margin:0 auto;padding:28px 16px 60px}
-.cab{background:#130a22;color:#fff;border-radius:20px;padding:24px;display:flex;gap:16px;align-items:center;flex-wrap:wrap;position:relative;overflow:hidden}
-.cab:after{content:'';position:absolute;right:-60px;top:-60px;width:220px;height:220px;border-radius:50%;background:radial-gradient(circle,rgba(124,58,237,.55),transparent 70%)}
+.cab{background:#1D1F23;color:#fff;border-radius:20px;padding:24px;display:flex;gap:16px;align-items:center;flex-wrap:wrap;position:relative;overflow:hidden}
+.cab:after{content:'';position:absolute;right:-60px;top:-60px;width:220px;height:220px;border-radius:50%;background:radial-gradient(circle,rgba(242,107,29,.35),transparent 70%)}
 .cab img{width:46px;height:46px;border-radius:12px;position:relative;z-index:1}
 .cab h1{margin:0;font-size:20px;font-weight:800;letter-spacing:-.02em}
 .cab p{margin:3px 0 0;color:#c9c2de;font-size:13px}
@@ -41,9 +41,18 @@ body{margin:0;background:var(--bg);color:var(--ink);font-family:'Plus Jakarta Sa
 @keyframes g{to{transform:rotate(360deg)}}
 .chips{display:flex;gap:6px;margin:0 0 12px}
 .chip{border:1px solid var(--line);background:#fff;border-radius:99px;padding:6px 12px;font:inherit;font-weight:600;font-size:12.5px;cursor:pointer}
-.chip.on{background:#130a22;border-color:#130a22;color:#fff}
+.chip.on{background:#23262B;border-color:#23262B;color:#fff}
 @media (max-width:560px){.item{grid-template-columns:1fr auto}.item .d{grid-column:1/-1;font-size:12px}}
 @media print{body{background:#fff}.cab button,.chips{display:none}.grupo,.kpi{break-inside:avoid}.cab{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
+
+.cab .tri{width:54px;height:47px;color:#EDEBE7;position:relative;z-index:1;flex:none}
+.cab h1{font-family:'Barlow Condensed',sans-serif;font-size:26px;font-weight:800;text-transform:uppercase;letter-spacing:.02em}
+.cab{border-radius:10px;border-bottom:4px solid #F26B1D}
+.marcat{display:block;font-family:'Barlow Condensed',sans-serif;font-weight:800;font-size:13px;letter-spacing:.3em;color:#F26B1D;margin-bottom:4px}
+.kpi,.grupo,.estado{border-radius:8px}
+.kpi b{font-family:'Barlow Condensed',sans-serif;font-size:26px;font-weight:700}
+.kpi small{text-transform:uppercase;letter-spacing:.1em;font-size:10.5px}
+.grupo header b{font-family:'Barlow Condensed',sans-serif;font-size:17px;text-transform:uppercase;letter-spacing:.05em}
 </style>
 </head>
 <body>
@@ -82,7 +91,7 @@ body{margin:0;background:var(--bg);color:var(--ink);font-family:'Plus Jakarta Sa
   function desenhar() {
     var o = DADOS.obra, h = hoje(), tot = 0, atras = 0, p30 = 0;
     DADOS.pendentes.forEach(function (l) { tot += l.valor; if (l.vencido) atras += l.valor; else if (l.vencimento && l.vencimento <= addDias(h, 30)) p30 += l.valor; });
-    var html = '<div class="cab"><img src="/lion-192.png?v=1" alt=""><div class="in"><h1>Previsão de pagamentos · ' + esc(o.nome) + '</h1><p>' + esc([o.endereco, o.proprietario].filter(Boolean).join(' · ')) + (o.endereco || o.proprietario ? ' · ' : '') + 'Atualizado em ' + dBR(DADOS.geradoEm.slice(0, 10)) + '</p></div><button onclick="print()">Imprimir / PDF</button></div>' +
+    var html = '<div class="cab"><svg class="tri" viewBox="0 0 120 104" aria-hidden="true"><g fill="currentColor"><path d="M57 1 L57 21 L26 86 L2 99 Z"/><path d="M63 1 L118 99 L94 86 L63 21 Z"/></g><path fill="#F26B1D" d="M4 102 L26 89 L94 89 L116 102 Z"/></svg><div class="in"><span class="marcat">TRINO ENGENHARIA</span><h1>Previsão de pagamentos · ' + esc(o.nome) + '</h1><p>' + esc([o.endereco, o.proprietario].filter(Boolean).join(' · ')) + (o.endereco || o.proprietario ? ' · ' : '') + 'Atualizado em ' + dBR(DADOS.geradoEm.slice(0, 10)) + '</p></div><button onclick="print()">Imprimir / PDF</button></div>' +
       '<div class="kpis"><div class="kpi"><small>Total a pagar</small><b>' + brl(tot) + '</b></div><div class="kpi"><small>Próximos 30 dias</small><b>' + brl(p30) + '</b></div><div class="kpi"><small>Em atraso</small><b style="color:' + (atras ? 'var(--verm)' : 'inherit') + '">' + brl(atras) + '</b></div>' + '<div class="kpi"><small>Já pago até hoje</small><b>' + brl(DADOS.pago) + '</b></div>' + '</div>' +
       '<div class="chips"><button class="chip' + (MODO === 'mes' ? ' on' : '') + '" data-m="mes">Por mês</button><button class="chip' + (MODO === 'semana' ? ' on' : '') + '" data-m="semana">Por semana</button></div>';
     var gs = grupos();
@@ -92,7 +101,7 @@ body{margin:0;background:var(--bg);color:var(--ink);font-family:'Plus Jakarta Sa
       html += '<div class="grupo"><header><b>' + esc(g.rot) + '</b>' + (g.venc ? '<span class="tag">atrasado</span>' : '') + '<span>' + brl(s) + '</span></header>' +
         g.itens.map(function (l) { return '<div class="item"><div class="d">' + dBR(l.vencimento) + '</div><div class="t"><b>' + esc(l.descricao) + '</b><small>' + esc([l.fornecedor, l.categoria, l.etapa].filter(Boolean).join(' · ')) + '</small></div><div class="v">' + brl(l.valor) + '</div></div>'; }).join('') + '</div>';
     });
-    html += '<div class="rod">Documento gerado pelo sistema LI-ON · somente leitura</div>';
+    html += '<div class="rod">Trino Engenharia · documento somente leitura</div>';
     document.getElementById('app').innerHTML = html;
     [].forEach.call(document.querySelectorAll('[data-m]'), function (b) { b.onclick = function () { MODO = b.dataset.m; desenhar(); }; });
   }
